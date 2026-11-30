@@ -525,11 +525,10 @@ body{font-family:'DM Sans',sans-serif;background:var(--canvas);color:var(--t1);f
 
 <hr class="rule">
 
-<!-- 03b FUNIL DE CONVERSÃO -->
+<!-- 03b FUNIL DE CONVERSÃO POR CANAL -->
 <div style="margin-bottom:32px;" id="section-funil">
-  <div class="sh"><span class="sn">03b</span><span class="st">Funil de conversão — assessores ativos</span><span class="ss">Progressão: Contratado → MOU → Trabalhando</span></div>
-  <div id="funil-container" style="display:flex;gap:0;align-items:stretch;border-radius:var(--r12);overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);"></div>
-  <div style="margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;" id="funil-details"></div>
+  <div class="sh"><span class="sn">03b</span><span class="st">Funil de conversão por canal</span><span class="ss">Contratado → MOU (Assessoria) → Trabalhando · contratações ativas do período</span></div>
+  <div id="funil-container"></div>
 </div>
 <hr class="rule hr-assessor">
 <!-- 04 HUNTERS -->
@@ -1267,43 +1266,8 @@ function fmtM(v) {
       );
   })();
 
-  // ── Funil de conversão ──
-  (function(){
-    var fc=document.getElementById('funil-container');
-    var fd=document.getElementById('funil-details');
-    if(!fc||!fd)return;
-    var stages=[
-      {label:'Total contratados',val:AT,color:'#1A3BAD'},
-      {label:'MOU assinado',val:G.mouOk||0,color:'#2952E3'},
-      {label:'Aguardando MOU',val:G.mouPend||0,color:'#F59E0B'},
-      {label:'Trabalhando',val:G.trab||0,color:'#16A34A'}
-    ];
-    var max=AT||1;
-    fc.innerHTML=stages.map(function(s,i){
-      var pct=Math.round(s.val/max*100);
-      var conv=i===0?100:(stages[i-1].val>0?Math.round(s.val/stages[i-1].val*100):0);
-      return '<div style="flex:1;min-width:0;background:'+s.color+';padding:24px 16px;text-align:center;position:relative;">'
-        +(i<stages.length-1?'<div style="position:absolute;right:-1px;top:50%;transform:translateY(-50%);width:0;height:0;border-top:20px solid transparent;border-bottom:20px solid transparent;border-left:14px solid '+s.color+';z-index:2;"></div>':'')
-        +'<div style="font-size:28px;font-weight:700;color:#fff;line-height:1;">'+s.val+'</div>'
-        +'<div style="font-size:10px;font-weight:600;color:rgba(255,255,255,.75);margin-top:4px;text-transform:uppercase;letter-spacing:.06em;">'+s.label+'</div>'
-        +'<div style="font-size:11px;color:rgba(255,255,255,.55);margin-top:6px;">'+pct+'% do total'+(i>0?' · '+conv+'% conv.':'')+'</div>'
-        +'</div>';
-    }).join('');
-    var mouPend=G.mouPend||0;
-    fd.innerHTML='<div style="flex:1;background:#FFF7ED;border:1px solid #FED7AA;border-radius:var(--r8);padding:14px 16px;">'
-      +'<div style="font-size:12px;font-weight:700;color:#92400E;">Aguardando MOU</div>'
-      +'<div style="font-size:22px;font-weight:700;color:#C2410C;margin:4px 0;">'+mouPend+'</div>'
-      +'<div style="font-size:11px;color:#92400E;">contratados sem MOU assinado e não trabalhando</div></div>'
-      +'<div style="flex:1;background:#F0FDF4;border:1px solid #BBF7D0;border-radius:var(--r8);padding:14px 16px;">'
-      +'<div style="font-size:12px;font-weight:700;color:#14532D;">Taxa de MOU</div>'
-      +'<div style="font-size:22px;font-weight:700;color:#16A34A;margin:4px 0;">'+(AT>0?Math.round((G.mouOk||0)/AT*100):0)+'%</div>'
-      +'<div style="font-size:11px;color:#166534;">contratados com MOU assinado</div></div>'
-      +'<div style="flex:1;background:#EFF6FF;border:1px solid #BFDBFE;border-radius:var(--r8);padding:14px 16px;">'
-      +'<div style="font-size:12px;font-weight:700;color:#1E3A5F;">Taxa de ativação</div>'
-      +'<div style="font-size:22px;font-weight:700;color:#1A3BAD;margin:4px 0;">'+(AT>0?Math.round((G.trab||0)/AT*100):0)+'%</div>'
-      +'<div style="font-size:11px;color:#1D4ED8;">contratados já em operação</div></div>';
- 
- })();
+  // ── Funil de conversão por canal ──
+  renderFunisPorCanal(C);
 
   var _hunterPaleta=['#1A3BAD','#4A25AA','#0F6E56','#B45309','#DC2626','#0891B2','#6366F1','#EC4899'];
   // Incluir hunters ativos do REL_HUNTER_DB que não têm candidatos ainda
@@ -1932,6 +1896,53 @@ function _renderGrupoMensal(candidatos, matchFn, mgElId, gridElId, showAreaTag) 
   mgEl.style.display = 'block';
 }
 
+// ── Funil de conversão por canal ──
+function renderFunisPorCanal(rows){
+  var fc=document.getElementById('funil-container'); if(!fc) return;
+  var n=function(x){return String(x||'').trim().toLowerCase();};
+  var area=function(r){return n(r.area||'Assessores');};
+  var canais=[
+    {nome:'Assessoria',      fn:function(r){var a=area(r);return a==='assessor'||a==='assessores';}},
+    {nome:'Vem ser Blue',    fn:function(r){return area(r)==='vem ser blue';}},
+    {nome:'Future',          fn:function(r){return area(r)==='future';}},
+    {nome:'Planejador Financeiro', fn:function(r){return area(r)==='planejador/consultor';}}
+  ];
+  canais.push({nome:'Outras Áreas', fn:function(r){return !canais.slice(0,4).some(function(c){return c.fn(r);});}});
+  var lab='font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--t3);margin-bottom:8px;padding-bottom:6px;border-bottom:1px solid var(--rule);';
+  var html=canais.map(function(c,ci){
+    var R=(rows||[]).filter(c.fn), T=R.length;
+    if(!T) return '';
+    var trab=R.filter(function(r){return n(r.st)==='trabalhando';}).length;
+    var mouOk=R.filter(function(r){return n(r.mou)==='assinado';}).length;
+    var mouPend=R.filter(function(r){var m=n(r.mou);return m!=='assinado'&&m!=='';}).length;
+    var temMou=(mouOk+mouPend)>0;
+    var pc=function(v){return Math.round(v/T*100);};
+    var stages=[{label:'Total contratados',val:T,color:'#1A3BAD'}];
+    if(temMou){ stages.push({label:'MOU assinado',val:mouOk,color:'#2952E3'}); stages.push({label:'Aguardando MOU',val:mouPend,color:'#F59E0B'}); }
+    else { stages.push({label:'Aguardando ativação',val:T-trab,color:'#F59E0B'}); }
+    stages.push({label:'Trabalhando',val:trab,color:'#16A34A'});
+    var bar=stages.map(function(s,i){
+      return '<div style="flex:1;min-width:0;background:'+s.color+';padding:22px 12px;text-align:center;">'
+        +'<div style="font-size:28px;font-weight:700;color:#fff;line-height:1;">'+s.val+'</div>'
+        +'<div style="font-size:10px;font-weight:600;color:rgba(255,255,255,.8);margin-top:4px;text-transform:uppercase;letter-spacing:.06em;">'+s.label+'</div>'
+        +'<div style="font-size:11px;color:rgba(255,255,255,.7);margin-top:6px;">'+pc(s.val)+'% do total</div></div>';
+    }).join('');
+    var card=function(bg,bd,tc,vc,t,v,sub){return '<div style="flex:1;min-width:150px;background:'+bg+';border:1px solid '+bd+';border-radius:var(--r8);padding:12px 14px;"><div style="font-size:12px;font-weight:700;color:'+tc+';">'+t+'</div><div style="font-size:22px;font-weight:700;color:'+vc+';margin:4px 0;">'+v+'</div><div style="font-size:11px;color:'+tc+';">'+sub+'</div></div>';};
+    var det='';
+    if(temMou){
+      det+=card('#FFF7ED','#FED7AA','#92400E','#C2410C','Aguardando MOU',mouPend,'contratados sem MOU assinado');
+      det+=card('#F0FDF4','#BBF7D0','#166534','#16A34A','Taxa de MOU',pc(mouOk)+'%','contratados com MOU assinado');
+    } else {
+      det+=card('#FFF7ED','#FED7AA','#92400E','#C2410C','Aguardando ativação',T-trab,'contratados ainda sem status Trabalhando');
+    }
+    det+=card('#EFF6FF','#BFDBFE','#1D4ED8','#1A3BAD','Taxa de ativação',pc(trab)+'%','contratados já em operação');
+    return '<div style="'+(ci?'margin-top:22px;':'')+'"><div style="'+lab+'">'+c.nome+' · '+T+' contratados</div>'
+      +'<div style="display:flex;gap:0;border-radius:var(--r12);overflow:hidden;box-shadow:0 2px 12px rgba(0,0,0,.08);">'+bar+'</div>'
+      +'<div style="margin-top:12px;display:flex;gap:12px;flex-wrap:wrap;">'+det+'</div></div>';
+  }).join('');
+  fc.innerHTML=html||'<p style="color:var(--t3);font-size:12px;padding:12px;">Sem dados no período selecionado.</p>';
+}
+
 function renderOutrasAreas(candidatos) {
   var base = candidatos || window.Blue3Data.candidatos || [];
 
@@ -2042,7 +2053,7 @@ function clearFilters(){
   // Ocultar seções exclusivas de Assessores quando outra área for selecionada
   var areaFiltro=(_activeFilters.area||'').toLowerCase();
   var isAssessor=!areaFiltro||['assessor','assessores'].indexOf(areaFiltro) !== -1;
-  var assessorSections=['sect-pace','sect-funil','sect-hunters','sect-estrategico','sect-financeiro'];
+  var assessorSections=['sect-pace','sect-hunters','sect-estrategico','sect-financeiro'];
   assessorSections.forEach(function(id){
     var el=document.getElementById(id);
     if(el)el.style.display=isAssessor?'':'none';
@@ -2068,26 +2079,7 @@ function renderWithFilter(filteredC){
   set('dyn-senior-pct',AT>0?Math.round(seniors/AT*100)+'%':'—');
   set('dyn-auc','R$'+(aucTotal/1000).toFixed(2).replace('.',',')+'B');
   set('dyn-auc-sub',AT+' candidatos com carteira');
-  var fc=document.getElementById('funil-container');
-  if(fc){
-    var stages=[
-      {label:'Total contratados',val:AT,color:'#1A3BAD'},
-      {label:'MOU assinado',val:mouOk,color:'#2952E3'},
-      {label:'Formalizado (Ancord)',val:ancord,color:'#0EA5E9'},
-      {label:'Trabalhando',val:trab,color:'#16A34A'}
-    ];
-    var max=AT||1;
-    fc.innerHTML=stages.map(function(s,i){
-      var pct=Math.round(s.val/max*100);
-      var conv=i===0?100:(stages[i-1].val>0?Math.round(s.val/stages[i-1].val*100):0);
-      return '<div style="flex:1;min-width:0;background:'+s.color+';padding:24px 16px;text-align:center;position:relative;">'
-        +(i<stages.length-1?'<div style="position:absolute;right:-1px;top:50%;transform:translateY(-50%);width:0;height:0;border-top:20px solid transparent;border-bottom:20px solid transparent;border-left:14px solid '+s.color+';z-index:2;"></div>':'')
-        +'<div style="font-size:28px;font-weight:700;color:#fff;line-height:1;">'+s.val+'</div>'
-        +'<div style="font-size:10px;font-weight:600;color:rgba(255,255,255,.75);margin-top:4px;text-transform:uppercase;letter-spacing:.06em;">'+s.label+'</div>'
-        +'<div style="font-size:11px;color:rgba(255,255,255,.55);margin-top:6px;">'+pct+'% do total'+(i>0?' · '+conv+'% conv.':'')+'</div>'
-        +'</div>';
-    }).join('');
-  }
+  renderFunisPorCanal(filteredC);
     // ── Seção 05: Cand list (top10 + colapsável) ──
   renderCandListSplit(filteredC);
     renderPracasTooltip(filteredC);
