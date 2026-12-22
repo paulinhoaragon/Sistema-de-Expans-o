@@ -42,8 +42,8 @@ body{font-family:'DM Sans',sans-serif;color:var(--wt1);
 .prog u{position:absolute;top:-5px;width:3px;height:14px;background:#fff;opacity:.8}
 
 /* GRADE PRINCIPAL */
-.main{display:grid;grid-template-columns:930px 1fr;gap:12px;flex:1 1 auto;min-height:0}
-.col{display:flex;flex-direction:column;gap:10px;min-height:0}
+.main{display:grid;grid-template-columns:930px minmax(0,1fr);gap:12px;flex:1 1 auto;min-height:0}
+.col{display:flex;flex-direction:column;gap:10px;min-height:0;min-width:0}
 .panel{background:var(--wpanel);border:1px solid var(--wrule);border-radius:14px;padding:12px 16px;position:relative}
 .ph{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--wrule);padding-bottom:7px;margin-bottom:10px}
 .pt{font-family:'Oswald',sans-serif;font-size:19px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--wt1)}
@@ -79,7 +79,20 @@ body{font-family:'DM Sans',sans-serif;color:var(--wt1);
 .tn{margin-left:auto;text-align:right;font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;color:var(--wt2);white-space:nowrap}
 .tn span{font-family:'DM Sans',sans-serif;font-weight:400;font-size:13px;color:var(--wt3)}
 
-.lid{display:flex;gap:46px;padding:2px 6px}
+.lsub{display:flex;align-items:center;gap:14px;margin-top:7px;padding-top:7px;border-top:1px solid var(--wrule);white-space:nowrap}
+.lsub .lt{font-family:'Oswald',sans-serif;font-size:17px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--wt1)}
+.lsub .lt em{font-style:normal;color:var(--wgold)}
+.lsub .li{display:inline-flex;align-items:center;gap:5px;font-family:'Oswald',sans-serif;font-size:15px;font-weight:600;color:var(--wt2)}
+.lsub .li .bx{width:22px;height:22px;border-radius:5px}
+.lsub .ln{margin-left:auto;font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;color:var(--wt2)}
+.lsub .ln span{font-family:'DM Sans',sans-serif;font-weight:400;font-size:13px;color:var(--wt3)}
+.esp{--b:14px;--g:3px}
+.esp .pt{font-size:16px;line-height:1.15}.esp .ph{align-items:center}.esp .pc2{white-space:nowrap;font-size:17px}.esp .pc2 small{font-size:12px}
+#stage table,#stage td,#stage th{box-sizing:border-box;line-height:1.15}
+/* ajuste automático quando o navegador/fonte de produção ocupa mais altura */
+#stage.ap1{--b:18px;--g:4px}.ap1 .sm{--b:14px;--g:3px}.ap1 .esp{--b:13px}.ap1 td{height:23px}.ap1 .hb{padding:5px 12px}.ap1 .turma{margin-bottom:2px}.ap1 .panel{padding:10px 16px}
+#stage.ap2{--b:16px;--g:4px}.ap2 .sm{--b:13px;--g:3px}.ap2 .esp{--b:12px}.ap2 td{height:21px;font-size:17px}.ap2 td.num{font-size:18px}.ap2 .hb{padding:4px 10px}.ap2 .turma{margin-bottom:1px}.ap2 .panel{padding:8px 14px}.ap2 .ph{padding-bottom:4px;margin-bottom:6px}.ap2 .pl{font-size:14px;margin-bottom:1px}
+#stage.ap3{--b:14px;--g:3px}.ap3 .sm{--b:12px;--g:3px}.ap3 .esp{--b:11px}.ap3 td{height:19px;font-size:16px}.ap3 td.num{font-size:17px}.ap3 .pl{font-size:13px}.ap3 .pt{font-size:16px}.ap3 .tl{font-size:15px}
 .sm{--b:16px;--g:4px}
 .sm .cards{gap:5px 14px !important}
 .sm .pt{font-size:17px}
@@ -344,29 +357,30 @@ function render(M, meta){
     hh.grupos.forEach(function(g, gi){ h += cartao(g, 'a'+hi+'_'+gi); });
     h += '</div></div>';
   });
-  h += '</div></div>';
-  h += '<div class="panel"><div class="ph" style="margin-bottom:10px"><span class="pt"><em>Líderes</em> comerciais · entrada prevista</span><span class="pc2">'+M.lideres.n+' / 6</span></div><div class="lid">';
-  M.lideres.slots.forEach(function(s){ h += '<div class="lc"><i class="bx'+(s.on?' on':'')+'"></i><div>'+s.label+'</div></div>'; });
-  h += '</div></div></div>';
+  h += '</div></div>';   // fecha .hgrid e o painel Assessoria
+  h += '</div>';   // fecha .col esquerda
 
   // ── Coluna direita
   h += '<div class="col">';
   var sP = soma(M.pf.grupos);
-  h += '<div class="panel">' + cabPainel('<em>Planejamento Financeiro</em> · '+esc(M.pf.hunter)+' · turmas', sP);
+  h += '<div class="panel">' + cabPainel('<em>Planejamento Financeiro</em> · FinSave · '+esc(M.pf.hunter)+' · turmas', sP);
   M.pf.grupos.forEach(function(g, i){
     var ok = Math.min(g.filled, g.cap);
     h += '<div class="turma"><span class="tl">'+g.label+'</span><div class="tb">'+caixas(g,'p'+i)+'</div><div class="tn">'+ok+'/'+g.cap+(g.extra?' <span style="color:var(--wgold-br)">+'+g.extra+'</span>':'')+' <span>· '+g.piso+' c/ piso · '+(g.cap-g.piso)+' s/ piso</span></div></div>';
   });
+  h += '<div class="lsub"><span class="lt"><em>Líderes</em> comerciais</span>';
+  M.lideres.slots.forEach(function(s){ h += '<span class="li"><i class="bx'+(s.on?' on':'')+'"></i>'+s.label+'</span>'; });
+  h += '<span class="ln">'+M.lideres.n+' / 6</span></div>';
   h += '</div>';
 
-  h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0">';
+  h += '<div style="display:grid;grid-template-columns:545px minmax(0,1fr);gap:12px;flex:1;min-height:0">';
   var sF = soma(M.future.grupos.concat([M.future.pool]));
   h += '<div class="panel sm">' + cabPainel('<em>Blue3 Future</em>', sF) + '<div class="cards" style="gap:9px 16px">';
   M.future.grupos.forEach(function(g, i){ h += cartao(g, 'f'+i); });
   h += cartao(M.future.pool, 'fp') + '</div></div>';
 
   var sE = soma(M.esp.grupos);
-  h += '<div class="panel sm">' + cabPainel('<em>Especialistas</em> e Vem ser Blue', sE) + '<div class="cards" style="gap:9px 16px">';
+  h += '<div class="panel sm esp">' + cabPainel('<em>Especialistas</em> e Vem ser Blue', sE) + '<div class="cards" style="gap:9px 16px">';
   M.esp.grupos.forEach(function(g, i){ h += cartao(g, 'e'+i); });
   h += '</div>';
   h += '</div></div>';   // fecha Especialistas e o grid
@@ -407,6 +421,21 @@ function pintar(){
     + '<span class="lg"><i class="bx on"></i>contratado</span><span class="lg"><i class="bx"></i>pendente</span><span class="lg"><i class="bx ex"></i>acima do orçamento</span>'
     + '<span style="margin-left:auto">Caixinhas = praça/vaga preenchida por qualquer hunter · Tabela = contratações do próprio hunter · M&amp;A, desligados e desistentes ficam de fora</span></div>';
   document.getElementById('stage').innerHTML = R.html + tabela(R) + rodape;
+  ajustar();
+}
+// Se o conteúdo passar da altura (fonte/navegador de produção diferente), aperta o layout por níveis até caber
+function ajustar(){
+  var st = document.getElementById('stage');
+  for (var n = 0; n <= 3; n++) {
+    st.className = n ? 'ap' + n : '';
+    var ok = true;
+    [].forEach.call(st.querySelectorAll('.main .col'), function(c){ if (c.scrollHeight > c.clientHeight + 1) ok = false; });
+    var main = st.querySelector('.main'), tb = st.querySelector('.main + .panel');
+    if (main && tb && main.getBoundingClientRect().bottom > tb.getBoundingClientRect().top + 1) ok = false;
+    if (st.scrollHeight > st.clientHeight + 1) ok = false;
+    if (ok) break;
+  }
+  window.__nivelAjuste = n;
 }
 
 function escala(){
