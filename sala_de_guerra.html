@@ -5,1116 +5,432 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0">
 <title>Nexus · Sala de Guerra · Blue3</title>
 <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=DM+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<script src="config.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{
   --wbg:#14160F;--wpanel:#1B1E14;--wpanel2:#20241A;--wrule:#343A26;
   --wgold:#C9A227;--wgold-br:#E0BC42;--wgreen:#8A9A5B;--wred:#B33A3A;--wgreen-ok:#6E9A5C;--wblue:#6E8A9A;
   --wt1:#EDEAD9;--wt2:#B7B49E;--wt3:#82806E;--wt4:#565446;
-  --r10:10px;--r14:14px;
+  --ok:#52D17A;
+  --b:20px;--g:5px;
 }
-body{font-family:'DM Sans',sans-serif;background:var(--wbg);color:var(--wt1);font-size:13px;min-height:100vh;
-  background-image:radial-gradient(circle at 15% 8%, rgba(201,162,39,.04) 0%, transparent 40%), radial-gradient(circle at 85% 92%, rgba(138,154,91,.05) 0%, transparent 45%),
-    url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1800' height='1400' viewBox='0 0 1800 1400'><rect width='1800' height='1400' fill='%23181a10'/><ellipse cx='51' cy='563' rx='170' ry='98' fill='%233a3f26' fill-opacity='0.24' transform='rotate(-23 51 563)'/><ellipse cx='1209' cy='864' rx='116' ry='73' fill='%233a3f26' fill-opacity='0.17' transform='rotate(-29 1209 864)'/><ellipse cx='1149' cy='407' rx='274' ry='159' fill='%233a3f26' fill-opacity='0.2' transform='rotate(29 1149 407)'/><ellipse cx='1206' cy='569' rx='109' ry='167' fill='%234a4f30' fill-opacity='0.24' transform='rotate(-20 1206 569)'/><ellipse cx='569' cy='318' rx='163' ry='192' fill='%23272a18' fill-opacity='0.15' transform='rotate(3 569 318)'/><ellipse cx='198' cy='735' rx='196' ry='147' fill='%234a4f30' fill-opacity='0.25' transform='rotate(-7 198 735)'/><ellipse cx='1098' cy='255' rx='204' ry='80' fill='%234a4f30' fill-opacity='0.18' transform='rotate(30 1098 255)'/><ellipse cx='1182' cy='393' rx='288' ry='78' fill='%23272a18' fill-opacity='0.23' transform='rotate(-35 1182 393)'/><ellipse cx='163' cy='476' rx='133' ry='118' fill='%23272a18' fill-opacity='0.2' transform='rotate(-5 163 476)'/><ellipse cx='333' cy='758' rx='198' ry='96' fill='%23272a18' fill-opacity='0.24' transform='rotate(-6 333 758)'/><ellipse cx='1247' cy='1300' rx='151' ry='138' fill='%233a3f26' fill-opacity='0.16' transform='rotate(-9 1247 1300)'/><ellipse cx='552' cy='1310' rx='284' ry='141' fill='%234a4f30' fill-opacity='0.24' transform='rotate(-12 552 1310)'/><ellipse cx='469' cy='65' rx='188' ry='121' fill='%233a3f26' fill-opacity='0.15' transform='rotate(-6 469 65)'/><ellipse cx='435' cy='1342' rx='235' ry='120' fill='%23272a18' fill-opacity='0.16' transform='rotate(18 435 1342)'/><ellipse cx='505' cy='1149' rx='245' ry='103' fill='%235a5738' fill-opacity='0.2' transform='rotate(34 505 1149)'/><ellipse cx='741' cy='449' rx='143' ry='135' fill='%234a4f30' fill-opacity='0.15' transform='rotate(23 741 449)'/><ellipse cx='1763' cy='224' rx='147' ry='150' fill='%233a3f26' fill-opacity='0.25' transform='rotate(-20 1763 224)'/><ellipse cx='1221' cy='130' rx='206' ry='118' fill='%234a4f30' fill-opacity='0.28' transform='rotate(36 1221 130)'/><ellipse cx='1133' cy='23' rx='282' ry='162' fill='%23272a18' fill-opacity='0.24' transform='rotate(-26 1133 23)'/><ellipse cx='1574' cy='1312' rx='195' ry='84' fill='%23272a18' fill-opacity='0.2' transform='rotate(-3 1574 1312)'/><ellipse cx='6' cy='539' rx='236' ry='167' fill='%234a4f30' fill-opacity='0.21' transform='rotate(-18 6 539)'/><ellipse cx='1782' cy='1280' rx='184' ry='177' fill='%233a3f26' fill-opacity='0.23' transform='rotate(24 1782 1280)'/><ellipse cx='765' cy='330' rx='246' ry='192' fill='%235a5738' fill-opacity='0.27' transform='rotate(27 765 330)'/><ellipse cx='1000' cy='39' rx='136' ry='188' fill='%23272a18' fill-opacity='0.26' transform='rotate(6 1000 39)'/><ellipse cx='490' cy='118' rx='169' ry='182' fill='%23272a18' fill-opacity='0.27' transform='rotate(32 490 118)'/><ellipse cx='1498' cy='995' rx='125' ry='195' fill='%233a3f26' fill-opacity='0.25' transform='rotate(28 1498 995)'/><ellipse cx='1351' cy='973' rx='248' ry='91' fill='%235a5738' fill-opacity='0.21' transform='rotate(-7 1351 973)'/><ellipse cx='433' cy='1104' rx='284' ry='95' fill='%234a4f30' fill-opacity='0.2' transform='rotate(-1 433 1104)'/><ellipse cx='897' cy='1059' rx='223' ry='85' fill='%23272a18' fill-opacity='0.17' transform='rotate(-9 897 1059)'/><ellipse cx='43' cy='1204' rx='249' ry='99' fill='%23272a18' fill-opacity='0.17' transform='rotate(35 43 1204)'/><ellipse cx='1449' cy='1292' rx='123' ry='99' fill='%233a3f26' fill-opacity='0.27' transform='rotate(-32 1449 1292)'/><ellipse cx='145' cy='1052' rx='168' ry='105' fill='%23272a18' fill-opacity='0.17' transform='rotate(22 145 1052)'/><ellipse cx='1481' cy='1169' rx='255' ry='130' fill='%235a5738' fill-opacity='0.25' transform='rotate(-9 1481 1169)'/><ellipse cx='389' cy='193' rx='132' ry='154' fill='%234a4f30' fill-opacity='0.19' transform='rotate(15 389 193)'/></svg>");
-  background-repeat:no-repeat,no-repeat,no-repeat;
-  background-size:auto,auto,cover;
-  background-position:0 0,0 0,center top;
-  background-attachment:fixed,fixed,fixed;
-}
+html,body{height:100%;overflow:hidden;background:#14160F}
+body{font-family:'DM Sans',sans-serif;color:var(--wt1);
+  background-image:radial-gradient(circle at 15% 8%, rgba(201,162,39,.05) 0%, transparent 40%), radial-gradient(circle at 85% 92%, rgba(138,154,91,.06) 0%, transparent 45%),
+  url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1800' height='1400' viewBox='0 0 1800 1400'><rect width='1800' height='1400' fill='%23181a10'/><ellipse cx='51' cy='563' rx='170' ry='98' fill='%233a3f26' fill-opacity='0.24' transform='rotate(-23 51 563)'/><ellipse cx='1149' cy='407' rx='274' ry='159' fill='%233a3f26' fill-opacity='0.2' transform='rotate(29 1149 407)'/><ellipse cx='1206' cy='569' rx='109' ry='167' fill='%234a4f30' fill-opacity='0.24' transform='rotate(-20 1206 569)'/><ellipse cx='198' cy='735' rx='196' ry='147' fill='%234a4f30' fill-opacity='0.25' transform='rotate(-7 198 735)'/><ellipse cx='552' cy='1310' rx='284' ry='141' fill='%234a4f30' fill-opacity='0.24' transform='rotate(-12 552 1310)'/><ellipse cx='1763' cy='224' rx='147' ry='150' fill='%233a3f26' fill-opacity='0.25' transform='rotate(-20 1763 224)'/><ellipse cx='1221' cy='130' rx='206' ry='118' fill='%234a4f30' fill-opacity='0.28' transform='rotate(36 1221 130)'/><ellipse cx='765' cy='330' rx='246' ry='192' fill='%235a5738' fill-opacity='0.2' transform='rotate(27 765 330)'/><ellipse cx='1351' cy='973' rx='248' ry='91' fill='%235a5738' fill-opacity='0.21' transform='rotate(-7 1351 973)'/><ellipse cx='1481' cy='1169' rx='255' ry='130' fill='%235a5738' fill-opacity='0.2' transform='rotate(-9 1481 1169)'/><ellipse cx='433' cy='1104' rx='284' ry='95' fill='%234a4f30' fill-opacity='0.2' transform='rotate(-1 433 1104)'/></svg>");
+  background-size:auto,auto,cover;background-position:0 0,0 0,center;background-repeat:no-repeat;}
+#stage{position:absolute;left:50%;top:50%;width:1920px;height:1080px;transform-origin:center center;padding:16px 22px 14px;display:flex;flex-direction:column;gap:8px}
 
-/* ── COVER ── */
-.cover{position:relative;overflow:hidden;border-bottom:2px solid var(--wgold);background:
-  linear-gradient(180deg,rgba(15,17,9,.82),rgba(23,26,16,.86)),
-  url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='1800' height='500' viewBox='0 0 1800 500'><rect width='1800' height='500' fill='%23181a10'/><ellipse cx='956' cy='442' rx='121' ry='68' fill='%234a4f30' fill-opacity='0.23' transform='rotate(-28 956 442)'/><ellipse cx='1639' cy='441' rx='135' ry='40' fill='%23272a18' fill-opacity='0.25' transform='rotate(-16 1639 441)'/><ellipse cx='287' cy='216' rx='154' ry='42' fill='%234a4f30' fill-opacity='0.26' transform='rotate(19 287 216)'/><ellipse cx='907' cy='413' rx='248' ry='31' fill='%233a3f26' fill-opacity='0.34' transform='rotate(-34 907 413)'/><ellipse cx='191' cy='474' rx='168' ry='35' fill='%233a3f26' fill-opacity='0.31' transform='rotate(12 191 474)'/><ellipse cx='1770' cy='205' rx='123' ry='35' fill='%235a5738' fill-opacity='0.22' transform='rotate(8 1770 205)'/><ellipse cx='543' cy='474' rx='224' ry='43' fill='%234a4f30' fill-opacity='0.35' transform='rotate(14 543 474)'/><ellipse cx='317' cy='97' rx='183' ry='38' fill='%234a4f30' fill-opacity='0.32' transform='rotate(-33 317 97)'/><ellipse cx='1531' cy='160' rx='122' ry='28' fill='%233a3f26' fill-opacity='0.31' transform='rotate(34 1531 160)'/><ellipse cx='116' cy='491' rx='238' ry='30' fill='%235a5738' fill-opacity='0.23' transform='rotate(-17 116 491)'/><ellipse cx='1382' cy='441' rx='168' ry='50' fill='%233a3f26' fill-opacity='0.39' transform='rotate(-25 1382 441)'/><ellipse cx='1185' cy='304' rx='118' ry='64' fill='%235a5738' fill-opacity='0.3' transform='rotate(-30 1185 304)'/><ellipse cx='534' cy='104' rx='279' ry='70' fill='%23272a18' fill-opacity='0.26' transform='rotate(0 534 104)'/><ellipse cx='268' cy='343' rx='273' ry='44' fill='%234a4f30' fill-opacity='0.28' transform='rotate(18 268 343)'/><ellipse cx='19' cy='234' rx='267' ry='61' fill='%233a3f26' fill-opacity='0.23' transform='rotate(-28 19 234)'/><ellipse cx='1036' cy='135' rx='141' ry='47' fill='%235a5738' fill-opacity='0.38' transform='rotate(-32 1036 135)'/><ellipse cx='583' cy='80' rx='220' ry='59' fill='%23272a18' fill-opacity='0.33' transform='rotate(-2 583 80)'/><ellipse cx='1367' cy='418' rx='249' ry='44' fill='%233a3f26' fill-opacity='0.39' transform='rotate(-27 1367 418)'/><ellipse cx='541' cy='59' rx='135' ry='60' fill='%235a5738' fill-opacity='0.27' transform='rotate(-21 541 59)'/><ellipse cx='1469' cy='175' rx='160' ry='68' fill='%235a5738' fill-opacity='0.31' transform='rotate(-7 1469 175)'/><ellipse cx='1732' cy='26' rx='131' ry='65' fill='%23272a18' fill-opacity='0.37' transform='rotate(14 1732 26)'/><ellipse cx='7' cy='170' rx='141' ry='65' fill='%233a3f26' fill-opacity='0.25' transform='rotate(-7 7 170)'/></svg>");
-  background-repeat:no-repeat,no-repeat;
-  background-size:100% 100%,cover;
-  background-position:center,center;
-}
-.cover-grid{position:absolute;inset:0;background-image:linear-gradient(rgba(201,162,39,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(201,162,39,.035) 1px,transparent 1px);background-size:34px 34px;pointer-events:none;}
-.cover-in{position:relative;max-width:1320px;margin:0 auto;padding:28px 28px 0;display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;}
-.badge-op{display:inline-flex;align-items:center;gap:7px;font-family:'Oswald',sans-serif;font-size:10px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--wgold);border:1px solid var(--wgold);border-radius:3px;padding:5px 12px;margin-bottom:12px;}
-.badge-op .dot{width:6px;height:6px;border-radius:50%;background:var(--wgold);box-shadow:0 0 6px var(--wgold);animation:pulse 1.8s infinite;}
+/* CABEÇALHO */
+.top{position:relative;display:flex;align-items:flex-end;justify-content:space-between;gap:24px;border-bottom:2px solid var(--wgold);padding-bottom:10px;height:88px;flex:0 0 auto}
+.cv-row{display:flex;align-items:center;gap:20px}
+.badge-op{display:inline-flex;align-items:center;gap:8px;font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--wgold);border:1px solid var(--wgold);border-radius:3px;padding:4px 12px;margin:0}
+.badge-op .dot{width:8px;height:8px;border-radius:50%;background:var(--wgold);box-shadow:0 0 8px var(--wgold);animation:pulse 1.8s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-.cv-t{font-family:'Oswald',sans-serif;font-size:32px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:var(--wt1);line-height:1;}
-.cv-t span{color:var(--wgold);}
-.cv-s{font-size:11px;color:var(--wt3);margin-top:8px;letter-spacing:.03em;}
-.countdown{text-align:right;}
-.countdown-n{font-family:'Oswald',sans-serif;font-size:34px;font-weight:700;color:var(--wgold);line-height:1;}
-.countdown-l{font-size:9px;color:var(--wt3);text-transform:uppercase;letter-spacing:.12em;margin-top:4px;}
+.cv-t{font-family:'Oswald',sans-serif;font-size:42px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;line-height:1}
+.cv-t span{color:var(--wgold)}
+.cv-s{font-size:15px;color:var(--wt3);margin-top:6px;letter-spacing:.03em}
+.kp{display:flex;gap:14px;align-items:stretch}
+.k{background:var(--wpanel);border:1px solid var(--wrule);border-top:3px solid var(--wrule);border-radius:10px;padding:8px 16px;min-width:158px}
+.k.ok{border-top-color:var(--ok)}.k.warn{border-top-color:var(--wgold)}.k.info{border-top-color:var(--wblue)}
+.k-l{font-family:'Oswald',sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--wt3)}
+.k-v{font-family:'Oswald',sans-serif;font-size:36px;font-weight:700;line-height:1.05;color:var(--wt1)}
+.k-v small{font-size:20px;color:var(--wt3);font-weight:500}
+.k-s{font-size:12px;color:var(--wt4)}
+.prog{position:absolute;left:0;right:0;bottom:-2px;height:4px;background:transparent}
+.prog i{position:absolute;left:0;top:0;height:4px;background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.prog u{position:absolute;top:-5px;width:3px;height:14px;background:#fff;opacity:.8}
 
-/* ── ABAS ── */
-.tabbar{position:relative;max-width:1320px;margin:0 auto;padding:16px 28px 0;display:flex;gap:6px;}
-.tab-btn{background:transparent;border:none;border-bottom:3px solid transparent;color:var(--wt3);font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;padding:10px 18px;cursor:pointer;transition:all .15s;}
-.tab-btn:hover{color:var(--wt1);}
-.tab-btn.on{color:var(--wgold);border-bottom-color:var(--wgold);}
+/* GRADE PRINCIPAL */
+.main{display:grid;grid-template-columns:930px 1fr;gap:12px;flex:1 1 auto;min-height:0}
+.col{display:flex;flex-direction:column;gap:10px;min-height:0}
+.panel{background:var(--wpanel);border:1px solid var(--wrule);border-radius:14px;padding:12px 16px;position:relative}
+.ph{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--wrule);padding-bottom:7px;margin-bottom:10px}
+.pt{font-family:'Oswald',sans-serif;font-size:19px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--wt1)}
+.pt em{font-style:normal;color:var(--wgold)}
+.pc2{margin-left:auto;font-family:'Oswald',sans-serif;font-size:19px;font-weight:700;color:var(--wt1)}
+.pc2 small{font-size:14px;color:var(--wgold);font-weight:600;margin-left:6px}
 
-/* ── FILTROS ── */
-.fbar{background:var(--wpanel);border-bottom:1px solid var(--wrule);padding:10px 24px;display:flex;align-items:center;gap:10px;flex-wrap:wrap;position:sticky;top:0;z-index:60;}
-.fbar-lbl{font-family:'Oswald',sans-serif;font-size:9px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--wt3);}
-.btn-w{background:var(--wgold);border:none;color:#14160F;font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:8px 16px;border-radius:5px;cursor:pointer;}
-.btn-w:hover{background:var(--wgold-br);}
-.btn-w2{background:transparent;border:1px solid var(--wrule);color:var(--wt2);font-family:'Oswald',sans-serif;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:8px 16px;border-radius:5px;cursor:pointer;}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.hb{background:var(--wpanel2);border:1px solid var(--wrule);border-radius:10px;padding:7px 12px}
+.hh{display:flex;align-items:baseline;gap:8px;margin-bottom:7px}
+.hn{font-family:'Oswald',sans-serif;font-size:18px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--wgold)}
+.hv{font-size:13px;color:var(--wt3)}
+.hh{white-space:nowrap}
+.hp{margin-left:auto;font-family:'Oswald',sans-serif;font-size:19px;font-weight:700}
+.hh .hv:last-child{font-size:15px;margin-left:10px}
+.cards{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:flex-start}
+.pcard{display:inline-block}
+.pl{font-size:15px;color:var(--wt2);margin-bottom:3px;white-space:nowrap}
+.pl b{font-weight:600;color:var(--wt1)}
+.pn{font-family:'Oswald',sans-serif;font-weight:600;color:var(--wt3);margin-left:4px;font-size:15px}
+.pn.full{color:var(--ok)}
+.bxs{display:flex;flex-wrap:wrap;gap:var(--g)}
+.bx{display:block;width:var(--b);height:var(--b);border-radius:4px;background:rgba(244,242,230,.92);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.bx.on{background:var(--ok);box-shadow:0 0 8px rgba(82,209,122,.55),inset 0 0 0 1px rgba(255,255,255,.25)}
+.bx.ex{background:var(--wgold-br);box-shadow:0 0 8px rgba(224,188,66,.6)}
+.bx.new{animation:flash 1.2s ease-out 3}
+@keyframes flash{0%{transform:scale(1.7);filter:brightness(1.8)}100%{transform:scale(1);filter:none}}
 
-/* ── CONTEÚDO ── */
-.content{padding:22px 24px 60px;max-width:1320px;margin:0 auto}
-.sh{display:flex;align-items:baseline;gap:12px;margin-bottom:16px;padding-bottom:10px;border-bottom:1px solid var(--wrule);flex-wrap:wrap;}
-.sn{font-family:'Oswald',sans-serif;font-size:11px;color:var(--wgold);letter-spacing:.1em;}
-.st{font-family:'Oswald',sans-serif;font-size:15px;font-weight:600;color:var(--wt1);letter-spacing:.04em;text-transform:uppercase;}
-.ss{font-size:11px;color:var(--wt3);margin-left:auto;letter-spacing:.02em;}
+/* PF turmas */
+.turma{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.tl{width:70px;font-family:'Oswald',sans-serif;font-size:17px;font-weight:600;color:var(--wt1);letter-spacing:.03em}
+.tb{display:flex;gap:var(--g);flex-wrap:nowrap}
+.tn{margin-left:auto;text-align:right;font-family:'Oswald',sans-serif;font-size:16px;font-weight:600;color:var(--wt2);white-space:nowrap}
+.tn span{font-family:'DM Sans',sans-serif;font-weight:400;font-size:13px;color:var(--wt3)}
 
-.row{display:grid;gap:14px;margin-bottom:16px;}
-.cols-6{grid-template-columns:repeat(6,1fr)}
-.cols-5{grid-template-columns:repeat(5,1fr)}
-.cols-4{grid-template-columns:repeat(4,1fr)}
-.cols-3{grid-template-columns:repeat(3,1fr)}
-@media (max-width:1200px){.cols-6{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:1100px){.cols-5{grid-template-columns:repeat(3,1fr)}}
-@media (max-width:900px){.cols-4,.cols-3,.cols-6{grid-template-columns:repeat(2,1fr)}}
+.lid{display:flex;gap:46px;padding:2px 6px}
+.sm{--b:16px;--g:4px}
+.sm .cards{gap:5px 14px !important}
+.sm .pt{font-size:17px}
+.lc{text-align:center}
+.lc .bx{margin:0 auto 5px;width:30px;height:30px;border-radius:6px}
+.lc div{font-size:15px;color:var(--wt2);font-family:'Oswald',sans-serif;font-weight:600}
+.lc b{font-family:'Oswald',sans-serif;font-weight:600;color:var(--wt2);font-size:15px;display:block}
 
-.kpi{background:var(--wpanel);border-radius:var(--r10);padding:14px 15px;border:1px solid var(--wrule);border-top:3px solid var(--wrule);}
-.kpi.ok{border-top-color:var(--wgreen-ok)}
-.kpi.warn{border-top-color:var(--wgold)}
-.kpi.bad{border-top-color:var(--wred)}
-.kpi.info{border-top-color:var(--wblue)}
-.kpi-label{font-family:'Oswald',sans-serif;font-size:9px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;color:var(--wt3);margin-bottom:6px}
-.kpi-value{font-family:'Oswald',sans-serif;font-size:25px;font-weight:700;color:var(--wt1);line-height:1}
-.kpi-sub{font-size:9px;color:var(--wt4);margin-top:5px}
-
-.bloco{margin:38px 0 16px 0;padding-top:22px;border-top:1px solid var(--wrule);}
-.bloco:first-of-type{margin-top:0;padding-top:0;border-top:none;}
-.bloco-num{font-family:'Oswald',sans-serif;font-size:10px;font-weight:700;color:var(--wgold);opacity:.7;margin-right:8px;}
-.bloco-label{font-family:'Oswald',sans-serif;font-size:13px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--wgold);}
-.bloco-sub{font-size:11px;color:var(--wt3);margin-top:4px;}
-
-.card{background:var(--wpanel);border:1px solid var(--wrule);border-radius:var(--r14);padding:20px 22px;margin-bottom:16px;}
-.nota{font-size:10px;color:var(--wt3);background:var(--wpanel2);border-left:2px solid var(--wgold);border-radius:4px;padding:9px 13px;margin-top:12px;line-height:1.6;}
-.nota.blue{border-left-color:var(--wblue);}
-.nota b{color:var(--wt2);}
-
-table{width:100%;border-collapse:collapse;font-size:12px;}
-th{text-align:left;padding:7px 8px;font-family:'Oswald',sans-serif;font-size:9px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--wt3);border-bottom:1px solid var(--wrule);white-space:nowrap;}
-td{padding:9px 8px;border-bottom:1px solid var(--wrule);color:var(--wt2);}
-tr:last-child td{border-bottom:none;}
-td b, td strong{color:var(--wt1);}
-tr.tr-total td{border-top:2px solid var(--wrule);border-bottom:none;background:rgba(255,255,255,.03);font-weight:700;color:var(--wt1);padding-top:10px;padding-bottom:10px;}
-tr.tr-total td:first-child{text-transform:uppercase;font-family:'Oswald',sans-serif;font-size:11px;letter-spacing:.04em;color:var(--wgold);}
-
-.bar-track{background:var(--wbg);border-radius:5px;height:16px;position:relative;overflow:hidden;border:1px solid var(--wrule);}
-.bar-fill{height:100%;border-radius:4px;}
-.bar-fill.gold{background:linear-gradient(90deg,var(--wgold),var(--wgold-br));}
-.bar-fill.green{background:var(--wgreen-ok);}
-.bar-fill.blue{background:var(--wblue);}
-.bar-fill.red{background:var(--wred);}
-
-.tag-ok{font-family:'Oswald',sans-serif;font-size:8px;font-weight:600;padding:2px 8px;border-radius:3px;background:rgba(110,154,92,.18);color:var(--wgreen-ok);text-transform:uppercase;letter-spacing:.06em;border:1px solid rgba(110,154,92,.3);}
-.tag-manual{font-family:'Oswald',sans-serif;font-size:8px;font-weight:600;padding:2px 8px;border-radius:3px;background:rgba(201,162,39,.15);color:var(--wgold);text-transform:uppercase;letter-spacing:.06em;border:1px solid rgba(201,162,39,.3);}
-
-.empty{text-align:center;padding:60px 20px;color:var(--wt3)}
-
-@media print{
-  @page { size: A4 portrait; margin: 10mm 8mm; }
-  .fbar,.tabbar{display:none !important;}
-  body{background:#14160F;-webkit-print-color-adjust:exact;print-color-adjust:exact;}
-  .cover{page-break-after:avoid;break-after:avoid;}
-  .sh{page-break-after:avoid;break-after:avoid;}
-  .kpi,.row,.card{page-break-inside:avoid;break-inside:avoid;}
-  table{page-break-inside:auto;} thead{display:table-header-group;} tr{page-break-inside:avoid;break-inside:avoid;}
-}
+/* TABELA */
+table{width:100%;border-collapse:collapse}
+th{text-align:left;padding:4px 10px;font-family:'Oswald',sans-serif;font-size:13px;font-weight:600;letter-spacing:.07em;text-transform:uppercase;color:var(--wt3);border-bottom:1px solid var(--wrule);white-space:nowrap}
+th.r,td.r{text-align:right}
+td{padding:0 10px;height:25px;font-size:19px;color:var(--wt2);border-bottom:1px solid rgba(52,58,38,.7)}
+td b{color:var(--wt1);font-weight:600}
+td.num{font-family:'Oswald',sans-serif;font-weight:600;font-size:20px;color:var(--wt1)}
+td.mut{color:var(--wt3);font-size:16px}
+tr.tot td{border-top:2px solid var(--wrule);border-bottom:none;background:rgba(255,255,255,.04);font-weight:700;color:var(--wt1);height:28px}
+tr.tot td:first-child{font-family:'Oswald',sans-serif;text-transform:uppercase;color:var(--wgold);letter-spacing:.05em}
+tr.sub td{color:var(--wt3);height:23px;font-size:17px}
+.bar{background:var(--wbg);border:1px solid var(--wrule);border-radius:5px;height:14px;overflow:hidden;min-width:170px}
+.bar i{display:block;height:100%;border-radius:4px}
+.st{font-family:'Oswald',sans-serif;font-size:14px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+.warn{font-size:15px;color:var(--wgold-br);background:rgba(201,162,39,.1);border:1px solid rgba(201,162,39,.35);border-radius:8px;padding:5px 12px}
+.foot span{white-space:nowrap}
+.foot{display:flex;align-items:center;gap:16px;font-size:13px;color:var(--wt4);flex:0 0 auto;height:18px}
+.foot .live{display:inline-flex;align-items:center;gap:6px}
+.foot .led{width:9px;height:9px;border-radius:50%;background:var(--ok);box-shadow:0 0 6px var(--ok)}
+.foot .led.off{background:var(--wred);box-shadow:0 0 6px var(--wred)}
+.lg{display:inline-flex;align-items:center;gap:6px}
+.lg .bx{width:13px;height:13px;border-radius:3px}
+.demo{position:absolute;top:4px;left:50%;transform:translateX(-50%);background:var(--wred);color:#fff;font-family:'Oswald',sans-serif;letter-spacing:.1em;font-size:14px;padding:2px 14px;border-radius:0 0 8px 8px;z-index:5}
 </style>
 </head>
 <body>
-
-<div class="cover">
-  <div class="cover-grid"></div>
-  <div class="cover-in">
-    <div>
-      <div class="badge-op"><span class="dot"></span>Operação em Curso</div>
-      <div class="cv-t">Sala de <span>Guerra</span></div>
-      <div class="cv-s">Blue3 Expansão · Plano de Batalha 2026 — 2028 · Comando de Contratações</div>
-    </div>
-    <div class="countdown">
-      <div class="countdown-n" id="cd-dias">—</div>
-      <div class="countdown-l" id="cd-label">Dias até 31/12/2026</div>
-    </div>
-  </div>
-  <div class="tabbar" id="tabbar">
-    <button class="tab-btn on" data-tab="2026" onclick="mudarAba('2026')">2026 · 2º Semestre</button>
-    <button class="tab-btn" data-tab="2027" onclick="mudarAba('2027')">2027</button>
-    <button class="tab-btn" data-tab="2028" onclick="mudarAba('2028')">2028</button>
-  </div>
-</div>
-
-<div class="fbar">
-  <span class="fbar-lbl" id="fbar-periodo">2º Semestre 2026 · 01/07 a 31/12</span>
-  <button class="btn-w2" onclick="abrirEdicaoPremissas()">⚙ Editar Premissas</button>
-  <span style="font-size:10px;color:var(--wt4);margin-left:auto;">🔎 dados ao vivo, direto do CRM</span>
-  <button class="btn-w" onclick="window.print()">🖨 Exportar PDF</button>
-</div>
-
-<div class="content" id="content-root">
-  <div class="empty">⏳ Carregando inteligência de campo...</div>
-</div>
+<div id="stage"></div>
 
 <script>
+// ═════════ CONEXÃO (mesma do relatório Sala de Guerra atual) ═════════
 var SUPA_URL = 'https://cjimsplgxrwkqgzegnkq.supabase.co';
 var SUPA_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImNqaW1zcGxneHJ3a3FnemVnbmtxIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzYwOTg5MTEsImV4cCI6MjA5MTY3NDkxMX0.V5euouwf-Q4KaskXGB4eLg0FPV7pH96hTrQikcV7K6A';
 
-function supaGet(path) {
-  return fetch(SUPA_URL+'/rest/v1/'+path, { headers:{ apikey:SUPA_KEY, Authorization:'Bearer '+SUPA_KEY }, cache:'no-store' })
-    .then(function(r){ return r.ok ? r.json() : []; });
-}
-function supaPatch(path, body) {
-  return fetch(SUPA_URL+'/rest/v1/'+path, {
-    method:'PATCH', headers:{ apikey:SUPA_KEY, Authorization:'Bearer '+SUPA_KEY, 'Content-Type':'application/json', 'Prefer':'return=representation' },
-    cache:'no-store', body: JSON.stringify(body)
-  }).then(function(r){ return r.json(); });
-}
-function esc(s){ return String(s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+var ANO = 2027, INI = '2027-01-01', FIM = '2027-12-31';
+var REFRESH_MS = 60000;
+var QS = new URLSearchParams(location.search);
+var DEMO = QS.get('demo') === '1';
+var HOJE_FORCADO = QS.get('hoje'); // só para testes: ?hoje=2027-06-30
+
+// ═════════ ORÇAMENTO 2027 — 388 vagas (edite aqui se o orçamento mudar) ═════════
+// al = apelidos da praça (minúsculo, sem acento) que o Nexus pode ter cadastrado
+var ORC = {
+  assessoria: [
+    { hunter:'Eduarda',  ref:35, pracas:[ ['São Paulo',24,['sao paulo']], ['São José dos Campos',6,['sao jose dos campos','sjc']], ['Marília',1,['marilia']] ] },
+    { hunter:'Bianca',   ref:43, pracas:[ ['Belo Horizonte',10,['belo horizonte','bh']], ['Goiânia',8,['goiania']], ['Ribeirão Preto',5,['ribeirao preto']], ['Curitiba',5,['curitiba']], ['Poços de Caldas',4,['pocos de caldas']] ] },
+    { hunter:'Luzimar',  ref:1,  pracas:[ ['Brasília',8,['brasilia']], ['Rio de Janeiro',6,['rio de janeiro','rio']], ['Campinas',6,['campinas']], ['Belém',4,['belem']], ['Recife',4,['recife']] ] },
+    { hunter:'Thaymara', ref:1,  pracas:[ ['Sorocaba',8,['sorocaba']], ['Uberlândia',6,['uberlandia']], ['Bauru',4,['bauru']], ['S. J. do Rio Preto',2,['sao jose do rio preto','sj rio preto','s. j. do rio preto','s.j. do rio preto','rio preto','sjrp']], ['Franca',1,['franca']] ] }
+  ],
+  pf: { hunter:'Rafaella', ref:42, turmas:[ ['fev/27',20,10,[1,2]], ['abr/27',20,10,[3,4]], ['jun/27',25,15,[5,6]], ['ago/27',25,15,[7,8]], ['out/27',25,15,[9,10]], ['dez/27',25,15,[11,12]] ] },
+  future: { hunter:'Juliana · Daniela · Sabrina', ref:'3 · 25 · 22',
+    pracas:[ ['Future SP',13,['sao paulo']], ['Brasília',13,['brasilia']], ['Goiânia',13,['goiania']], ['Rio Preto',10,['sao jose do rio preto','sj rio preto','s. j. do rio preto','s.j. do rio preto','rio preto','sjrp']], ['Uberlândia',6,['uberlandia']], ['Ribeirão Preto',4,['ribeirao preto']] ],
+    pool:['A definir',16],
+    hunters:[ ['Juliana','juliana',3], ['Daniela','daniela',25], ['Sabrina','sabrina',22] ], vagasCada:25 },
+  esp: { hunter:'Gabriela', ref:2, itens:[ ['Vem ser Blue',13], ['Advisor / Broker',24], ['Seguros',8], ['Consórcio',8], ['Offshore',3], ['Corporate',5] ] },
+  lideres: ['jan/27','mar/27','mai/27','jul/27','set/27','nov/27']
+};
+
+// ═════════ Utilitários ═════════
+function esc(s){ return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
 function norm(s){ return String(s||'').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,''); }
-function cidadeDe(praca){ return norm((praca||'').replace(/^Blue3\s*[-–]\s*/i,'')); }
+function cidadeDe(p){ return norm(String(p||'').replace(/^Blue3\s*[-–]\s*/i,'')); }
+function hoje(){ return HOJE_FORCADO ? new Date(HOJE_FORCADO+'T12:00:00') : new Date(); }
+function supaGet(path){
+  return fetch(SUPA_URL+'/rest/v1/'+path, { headers:{ apikey:SUPA_KEY, Authorization:'Bearer '+SUPA_KEY }, cache:'no-store' })
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); return r.json(); });
+}
 
-var TODOS = [];
-var PARAMS = null;
-var ABA_ATUAL = '2026';
+// ═════════ Classificação de cada contratado em 2027 ═════════
+function frenteDe(c){
+  var v = norm(c.vaga);
+  if (v === 'm&a' || v.indexOf('m&a') === 0) return 'ma';
+  if (v.indexOf('vem ser') > -1) return 'vsb';
+  if (v.indexOf('assessor') === 0) return 'assessoria';
+  if (v === 'future' || v.indexOf('future') === 0) return 'future';
+  if (/planejador|consultor/.test(v)) return 'pf';
+  if (/lider/.test(v)) return 'lider';
+  return 'esp';
+}
+function itemEsp(c){
+  if (frenteDe(c) === 'vsb') return 'Vem ser Blue';
+  var v = norm(c.vaga);
+  if (/advisor|broker/.test(v)) return 'Advisor / Broker';
+  if (/seguro/.test(v)) return 'Seguros';
+  if (/consorcio/.test(v)) return 'Consórcio';
+  if (/offshore/.test(v)) return 'Offshore';
+  if (/corporate/.test(v)) return 'Corporate';
+  return null;
+}
+function grupo(label, cap, extraInfo){ var g = { label:label, cap:cap, filled:0, extra:0 }; if (extraInfo) for (var k in extraInfo) g[k] = extraInfo[k]; return g; }
+function encher(g){ if (g.filled < g.cap) g.filled++; else g.extra++; }
+function achaPraca(grupos, cidade){
+  for (var i=0;i<grupos.length;i++){ if (grupos[i].al && grupos[i].al.indexOf(cidade) > -1) return grupos[i]; }
+  return null;
+}
 
-// ── Definições de canal/frente ──
-function contratadoBruto(c){ return c.etapa === 'Contratação' || c.etapa === 'Trabalhando'; } // assinou, independente de já ter começado
-function trabalhandoLiquido(c){ return c.etapa === 'Trabalhando'; } // já está de fato atuando — número que impacta o business plan
-function ehGerenteBanco(c){ return c.vaga === 'Assessor' && (c.estrategico||'').toLowerCase() !== 'sim'; }
-function ehAlsXP(c){ return c.vaga === 'Assessor' && (c.estrategico||'').toLowerCase() === 'sim'; }
-function ehFuture(c){ return c.vaga === 'Future'; }
-function ehVSB(c){ return c.vaga === 'Vem ser Blue'; }
-function ehMA(c){ return c.vaga === 'M&A'; }
+// hunter do cadastro (primeiro nome) -> linha da tabela
+var HKEY = { eduarda:'eduarda', bianca:'bianca', luzimar:'luzimar', thaymara:'thaymara', rafaella:'rafaella', juliana:'juliana', daniela:'daniela', sabrina:'sabrina', gabriela:'esp' };
+var FRENTE_HK = { eduarda:'assessoria', bianca:'assessoria', luzimar:'assessoria', thaymara:'assessoria', rafaella:'pf', juliana:'future', daniela:'future', sabrina:'future', esp:'esp' };
 
-var PRACAS_ALVO_ASSESSORIA = ['sao paulo','rio de janeiro','goiania','uberlandia','campinas','ribeirao preto'];
-
-function carregar() {
-  Promise.all([
-    supaGet('crm_candidatos?select=id,nome,praca,etapa,vaga,nivel,estrategico,hunter,lider,data_entrada,data_contratacao,data_inicio,data_declinio,piso,periodo,upfront,trigger1_tri_val,trigger1_val,trigger2_val,trigger3_val,trigger4_val,coparticipacao,auc_mm,mou&limit=20000'),
-    supaGet('guerra_parametros?id=eq.1&limit=1'),
-    supaGet('ma_pipeline?select=id,headcount,status&limit=20000').catch(function(){ return null; }),
-    supaGet('hunters?select=id,nome&limit=5000').catch(function(){ return null; }),
-    supaGet('hunter_metas?select=hunter_id,ano,semestre,canal,meta_contratacoes&limit=5000').catch(function(){ return null; })
-  ]).then(function(res){
-    TODOS = res[0] || [];
-    PARAMS = (res[1] && res[1][0]) ? res[1][0] : {
-      meta_h2_assessoria:60, meta_h2_future_vsb:60, meta_h2_future:30, meta_h2_vsb:30,
-      meta_36m_gerentes_banco:450, meta_36m_als_xp:80, meta_36m_future:225, meta_36m_als_fusao:146,
-      turnover_pct:20, total_liquido_informado:743, tamanho_time_atual:0, ma_headcount_manual:0,
-      meta_2026_total:121, meta_2027_total:390, meta_2028_total:390, caixa_prevista_total:-142100000
-    };
-    // Soma automática do headcount de todas as operações de M&A ativas (não declinadas).
-    // Fica só como SUGESTÃO — quem manda no cálculo continua sendo o campo manual
-    // (ma_headcount_manual), editável em "Editar Premissas".
-    MA_HEADCOUNT_AUTO = (res[2] || []).filter(function(op){ return op.status !== 'Declinou'; })
-      .reduce(function(s,op){ return s + (parseInt(op.headcount,10)||0); }, 0);
-    // Metas individuais reais por hunter (tabela hunter_metas, editada no CRM) — usadas
-    // na seção "Hunters — Concentração de Risco e Pace" no lugar da cota dividida igualmente.
-    HUNTERS = res[3] || [];
-    HUNTER_METAS = res[4] || [];
-    if (!res[1] || !res[1][0]) {
-      document.getElementById('content-root').insertAdjacentHTML('afterbegin',
-        '<div class="nota" style="margin-bottom:16px;">⚠ Tabela <b>guerra_parametros</b> não encontrada ou vazia — rode o <b>guerra_schema.sql</b> no Supabase pra habilitar edição de premissas. Por enquanto, usando valores padrão.</div>');
-    }
-    mudarAba('2026');
-  }).catch(function(err){
-    document.getElementById('content-root').innerHTML = '<div class="empty">⚠️ Erro ao carregar: '+esc(JSON.stringify(err))+'</div>';
+function montar(contratados){
+  var M = { assessoria:[], pf:null, future:null, esp:null, lideres:null, fora:{}, semBox:0, semHunter:0, H:{} };
+  Object.keys(FRENTE_HK).forEach(function(k){ M.H[k] = { total:0, dentro:0, fora:0 }; });
+  ORC.assessoria.forEach(function(h){
+    M.assessoria.push({ hunter:h.hunter, key:norm(h.hunter), ref:h.ref, grupos:h.pracas.map(function(p){ return grupo(p[0], p[1], { al:p[2] }); }) });
   });
-}
-var MA_HEADCOUNT_AUTO = 0;
-var HUNTERS = [];
-var HUNTER_METAS = [];
-
-// Devolve os pares {ano, semestre} que o período [ini,fim] cobre — usado pra somar
-// as metas individuais reais dos hunters (tabela hunter_metas) no período certo.
-function _semestresNoPeriodo(ini, fim) {
-  var anoIni = parseInt(ini.slice(0,4),10), anoFim = parseInt(fim.slice(0,4),10);
-  var out = [];
-  for (var a = anoIni; a <= anoFim; a++) {
-    var s1ini = a+'-01-01', s1fim = a+'-06-30';
-    var s2ini = a+'-07-01', s2fim = a+'-12-31';
-    if (!(s1fim < ini || s1ini > fim)) out.push({ano:a, semestre:1});
-    if (!(s2fim < ini || s2ini > fim)) out.push({ano:a, semestre:2});
-  }
-  return out;
-}
-
-// Soma, por hunter (nome), a meta real configurada em hunter_metas (todos os canais)
-// pros semestres que o período cobre. Retorna {} se a tabela não existir/estiver vazia
-// — quem chama cai de volta pra cota implícita (meta ÷ nº de hunters).
-function metasIndividuaisPeriodo(ini, fim) {
-  var periodos = _semestresNoPeriodo(ini, fim);
-  var idParaNome = {};
-  (HUNTERS||[]).forEach(function(h){ idParaNome[h.id] = h.nome; });
-  var somaPorNome = {};
-  (HUNTER_METAS||[]).forEach(function(m){
-    var bate = periodos.some(function(p){ return p.ano===m.ano && p.semestre===m.semestre; });
-    if (!bate) return;
-    var nome = idParaNome[m.hunter_id];
-    if (!nome) return;
-    somaPorNome[nome] = (somaPorNome[nome]||0) + (m.meta_contratacoes||0);
-  });
-  return somaPorNome;
-}
-
-
-function mudarAba(ano) {
-  ABA_ATUAL = ano;
-  _expandCounter = 0;
-  document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.toggle('on', b.getAttribute('data-tab')===ano); });
-  if (!TODOS.length && TODOS.length !== 0) return;
-  atualizarCountdown(ano);
-  if (ano === '2026') {
-    document.getElementById('fbar-periodo').textContent = '2º Semestre 2026 · 01/07 a 31/12';
-    document.getElementById('content-root').innerHTML = renderAba2026(TODOS);
-  } else {
-    document.getElementById('fbar-periodo').textContent = ano + ' — Ano Cheio (1º e 2º Semestre)';
-    document.getElementById('content-root').innerHTML = renderAbaAno(TODOS, parseInt(ano,10));
-  }
-}
-
-function atualizarCountdown(ano) {
-  var fimRef = ano==='2026' ? new Date(2026,11,31) : new Date(parseInt(ano,10),11,31);
-  var hoje = new Date(); hoje.setHours(0,0,0,0);
-  var dias = Math.max(0, Math.ceil((fimRef - hoje) / 86400000));
-  document.getElementById('cd-dias').textContent = dias;
-  document.getElementById('cd-label').textContent = 'Dias até 31/12/'+(ano==='2026'?2026:ano);
-}
-
-// ════════ Cálculo central por período ════════
-// Contratado (bruto) = assinou (etapa Contratação/Trabalhando) com data_contratacao no período.
-// Trabalhando (líquido) = já está atuando (etapa Trabalhando) com data_inicio no período — é o número
-// que realmente pesa no business plan, não o de assinatura.
-function calcularPeriodo(C, ini, fim, filtroExtra) {
-  var f = filtroExtra || function(){ return true; };
-  var contratados = C.filter(function(c){ return f(c) && contratadoBruto(c) && c.data_contratacao && c.data_contratacao>=ini && c.data_contratacao<=fim; });
-  var trabalhando = C.filter(function(c){ return f(c) && trabalhandoLiquido(c) && c.data_inicio && c.data_inicio>=ini && c.data_inicio<=fim; });
-  var declinados = C.filter(function(c){ return f(c) && c.etapa==='Declinou' && c.data_declinio && c.data_declinio>=ini && c.data_declinio<=fim; });
-
-  var pendentesInicio = contratados.filter(function(c){ return !c.data_inicio || c.data_inicio > fim; });
-  var carryIn = trabalhando.filter(function(c){ return c.data_contratacao && c.data_contratacao < ini; });
-  var mesmoPeriodo = trabalhando.filter(function(c){ return c.data_contratacao && c.data_contratacao>=ini && c.data_contratacao<=fim; });
-
-  return {
-    contratados: contratados, trabalhando: trabalhando, declinados: declinados,
-    pendentesInicio: pendentesInicio, carryIn: carryIn, mesmoPeriodo: mesmoPeriodo
-  };
-}
-
-function _pct(atual, meta) {
-  var p = meta ? Math.min(999, Math.round(atual/meta*100)) : 0;
-  return { atingido: p, faltante: Math.max(0, 100-p) };
-}
-function _pctCols(atual, meta) {
-  var p = _pct(atual, meta);
-  return '<td>'+p.atingido+'%</td><td style="color:'+(p.faltante>0?'var(--wgold)':'var(--wt4)')+';">'+p.faltante+'%</td>';
-}
-function _barra(val, meta, cor){ var p = meta?Math.min(100,Math.round(val/meta*100)):0; return '<div class="bar-track"><div class="bar-fill '+cor+'" style="width:'+p+'%;"></div></div>'; }
-function kpi(cls,label,val,sub){ return '<div class="kpi '+cls+'"><div class="kpi-label">'+esc(label)+'</div><div class="kpi-value">'+val+'</div><div class="kpi-sub">'+esc(sub)+'</div></div>'; }
-function fmtR(v){
-  var neg = v<0; v = Math.abs(v);
-  var txt = v>=1e6 ? (v/1e6).toFixed(1).replace('.',',')+'mi' : v>=1e3 ? (v/1e3).toFixed(0)+'k' : v.toFixed(0);
-  return (neg?'-':'')+'R$ '+txt;
-}
-// Total Comp (bruto) = piso×período + upfront + todos os gatilhos (mesma fórmula do CRM/Simulador de Propostas).
-// Total Líquido = Comp − Coparticipação (o que efetivamente sai do caixa da Blue3, descontando reembolso do parceiro).
-function custoDoCandidato(c) {
-  var piso = c.piso||0, periodo = c.periodo||0, upfront = c.upfront||0;
-  var gatilhos = (c.trigger1_tri_val||0)+(c.trigger1_val||0)+(c.trigger2_val||0)+(c.trigger3_val||0)+(c.trigger4_val||0);
-  var bruto = (piso*periodo) + upfront + gatilhos;
-  var liquido = bruto - (c.coparticipacao||0);
-  return { bruto:bruto, liquido:liquido };
-}
-// Tabela com "10 primeiros + expandir" — pra qualquer lista que possa crescer muito.
-var _expandCounter = 0;
-// totalHtml (opcional) = uma <tr> de total, sempre visível (fica num <tfoot>,
-// não afetado pelo "Ver todos"/"Ver menos" — soma SEMPRE todas as linhas, mesmo as ocultas).
-function _tabelaExpandivel(headerHtml, linhasHtml, limite, totalHtml) {
-  limite = limite || 10;
-  _expandCounter++;
-  var id = 'exp-'+_expandCounter;
-  var visiveis = linhasHtml.slice(0, limite).join('');
-  var ocultas = linhasHtml.slice(limite);
-  var ocultasHtml = ocultas.map(function(l){ return l.replace('<tr>', '<tr class="linha-oculta-'+id+'" style="display:none;">'); }).join('');
-  var botao = ocultas.length
-    ? '<button id="btn-'+id+'" onclick="_toggleExpandir(\''+id+'\','+ocultas.length+')" style="margin-top:10px;background:none;border:1px solid var(--wrule);border-radius:5px;padding:6px 14px;font-size:11px;font-weight:700;color:var(--wgold);cursor:pointer;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.04em;">Ver todos ('+ocultas.length+' a mais) ▾</button>'
-    : '';
-  return '<table><thead>'+headerHtml+'</thead><tbody>'+visiveis+ocultasHtml+'</tbody>'+(totalHtml?'<tfoot>'+totalHtml+'</tfoot>':'')+'</table>'+botao;
-}
-// Monta a <tr> de total padrão do relatório — 1ª célula = rótulo, resto = valores já em HTML.
-function _linhaTotal(label, celulasHtml) {
-  return '<tr class="tr-total"><td>'+esc(label)+'</td>'+celulasHtml.join('')+'</tr>';
-}
-// Divisor de bloco temático — agrupa seções por assunto (storytelling), separado do
-// número/título de cada seção individual (.sh). numBloco é só um contador visual (① ② ③...).
-function _bloco(numBloco, label, subtitulo) {
-  return '<div class="bloco"><div><span class="bloco-num">BLOCO '+numBloco+'</span><span class="bloco-label">'+esc(label)+'</span></div>'
-    + (subtitulo ? '<div class="bloco-sub">'+esc(subtitulo)+'</div>' : '')
-    + '</div>';
-}
-function _toggleExpandir(id, n) {
-  var btn = document.getElementById('btn-'+id);
-  var linhas = document.querySelectorAll('.linha-oculta-'+id);
-  var expandido = btn.getAttribute('data-expandido') === '1';
-  linhas.forEach(function(tr){ tr.style.display = expandido ? 'none' : 'table-row'; });
-  btn.setAttribute('data-expandido', expandido ? '0' : '1');
-  btn.textContent = expandido ? 'Ver todos ('+n+' a mais) ▾' : 'Ver menos ▴';
-}
-
-// ════════ Resumo Contratação × Trabalhando (comum às 3 abas) ════════
-// filtroEscopo = mesmo filtro das frentes oficiais do plano (as mesmas somadas na seção 01/03) —
-// sem isso, essa seção conta QUALQUER vaga contratada no CRM (Líder, Broker, Assistente etc.),
-// que não faz parte do plano de expansão e não bate com o total da seção 01. Passar sempre.
-function renderResumoBrutoLiquido(numSec, C, ini, fim, labelPeriodo, filtroEscopo) {
-  filtroEscopo = filtroEscopo || function(){ return true; };
-  var dados = calcularPeriodo(C, ini, fim, filtroEscopo);
-  var totalContratado = dados.contratados.length;
-  var totalTrabalhando = dados.trabalhando.length;
-  var pendentes = dados.pendentesInicio.length;
-  var carryIn = dados.carryIn.length;
-  var declinados = dados.declinados.length;
-  var taxaQueda = (totalContratado+declinados) ? Math.round(declinados/(totalContratado+declinados)*100) : 0;
-
-  var mouAssinado = dados.contratados.filter(function(c){ return (c.mou||'').toLowerCase()==='assinado'; }).length;
-  var pctMou = totalContratado ? Math.round(mouAssinado/totalContratado*100) : 0;
-
-  // Transparência: quem foi contratado no período mas está FORA das frentes do plano
-  // (não some do CRM, só não entra nas contas deste relatório — o gestor precisa saber que existe).
-  var todosNoPeriodo = calcularPeriodo(C, ini, fim).contratados.length;
-  var foraDoEscopo = Math.max(0, todosNoPeriodo - totalContratado);
-  var avisoEscopo = foraDoEscopo > 0
-    ? '<div class="nota" style="border-left-color:var(--wblue);margin-top:10px;">ℹ️ Mais <b>'+foraDoEscopo+' contratação(ões)</b> no período em vagas fora do plano de expansão (ex: Líder, Broker, Assistente, Planejador/Consultor) — não entram nos números acima nem na seção 01, porque não fazem parte da meta rastreada aqui.</div>'
-    : '';
-
-  return '<div class="sh"><span class="sn">'+numSec+'</span><span class="st">Contratação × Trabalhando — '+labelPeriodo+'</span><span class="ss">O que assinou vs. o que já está de fato atuando (o número que pesa no business plan)</span></div>'
-    + '<div class="row cols-6">'
-      + kpi('info','Contratado (Bruto)', totalContratado, 'assinou contrato no período')
-      + kpi(pctMou>=90?'ok':(pctMou>=70?'warn':'bad'),'Contrato Assinado (MOU)', mouAssinado+' de '+totalContratado, pctMou+'% dos contratados com MOU assinado')
-      + kpi('ok','Trabalhando (Líquido)', totalTrabalhando, 'já começou a atuar no período')
-      + kpi(pendentes>0?'warn':'ok','Pendente de Início', pendentes, 'assinou aqui, ainda vai começar → sensibiliza período seguinte')
-      + kpi(carryIn>0?'info':'ok','Carrego Recebido', carryIn, 'começou agora, mas foi assinado em período anterior')
-      + kpi(declinados>0?'bad':'ok','Saíram do Processo', declinados, taxaQueda+'% de queda no período')
-    + '</div>'
-    + avisoEscopo
-    + '<div class="nota blue">📐 <b>Como ler:</b> "Contrato Assinado (MOU)" mostra quantos dos contratados do período já têm o MOU formalmente assinado no CRM — contratado sem MOU é risco de o "bruto" não virar headcount de verdade. "Pendente de Início" é quem assinou agora mas o CRM ainda não tem (ou tem uma data futura para) o início de trabalho — esse pessoal vai aparecer como "Trabalhando" só no período seguinte, e é isso que "carrega" a meta entre os semestres. "Carrego Recebido" é o espelho: gente que só virou headcount líquido agora, mas tinha sido assinada antes.</div>';
-}
-
-// ════════ Diagnóstico em 1 Frase ════════
-function renderDiagnostico(C, ini, fim, contratadoAtual, metaPeriodo, labelFim) {
-  var hoje = new Date();
-  var fimData = new Date(fim+'T12:00:00');
-  var iniData = new Date(ini+'T12:00:00');
-  var mesesTotais = Math.max(1, Math.round((fimData-iniData)/(30.44*86400000))+1);
-  var mesesDecorridos = hoje < iniData ? 0 : (hoje > fimData ? mesesTotais : Math.max(1, Math.round((hoje-iniData)/(30.44*86400000))+1));
-  var mesesRestantes = Math.max(0, mesesTotais - mesesDecorridos);
-
-  var ritmoAtual = mesesDecorridos > 0 ? contratadoAtual/mesesDecorridos : 0;
-  var projecaoFechamento = Math.round(contratadoAtual + ritmoAtual*mesesRestantes);
-  var gap = Math.max(0, metaPeriodo - contratadoAtual);
-  var deficitProjetado = Math.max(0, metaPeriodo - projecaoFechamento);
-
-  var comHunter = C.filter(function(c){ return c.hunter && contratadoBruto(c) && c.data_contratacao; });
-  var porHunter = {};
-  comHunter.forEach(function(c){
-    if (!porHunter[c.hunter]) porHunter[c.hunter] = { total:0, meses:{} };
-    porHunter[c.hunter].total++;
-    porHunter[c.hunter].meses[c.data_contratacao.slice(0,7)] = true;
-  });
-  var mediaGeral = Object.keys(porHunter).length
-    ? Object.keys(porHunter).reduce(function(s,h){ var r=porHunter[h]; var m=Object.keys(r.meses).length; return s+(m?r.total/m:0); },0) / Object.keys(porHunter).length
-    : 0;
-  var huntersNecessarios = (deficitProjetado>0 && mediaGeral>0) ? Math.ceil(deficitProjetado/(mediaGeral*Math.max(1,mesesRestantes))) : 0;
-
-  var cor, icone, texto;
-  if (gap===0) {
-    cor='var(--wgreen-ok)'; icone='🟢';
-    texto = 'Meta batida — '+contratadoAtual+' de '+metaPeriodo+' já fechados.';
-  } else if (mesesRestantes===0) {
-    cor='var(--wred)'; icone='🔴';
-    texto = 'Período encerrado com '+contratadoAtual+'/'+metaPeriodo+' — déficit de '+gap+'.';
-  } else if (deficitProjetado===0) {
-    cor='var(--wgreen-ok)'; icone='🟢';
-    texto = 'No pace. Mantendo o ritmo atual ('+ritmoAtual.toFixed(1)+'/mês), fecha '+labelFim+' com '+projecaoFechamento+'/'+metaPeriodo+'.';
-  } else {
-    cor='var(--wred)'; icone='🔴';
-    texto = 'Fora do pace. No ritmo atual, fecha '+labelFim+' com ~'+projecaoFechamento+'/'+metaPeriodo+' — déficit projetado de '+deficitProjetado+'.'
-      + (huntersNecessarios>0 ? ' Pra recuperar, precisa de +'+huntersNecessarios+' hunter(s) dedicado(s) já.' : '');
-  }
-
-  // Tendência: últimas 4 semanas vs as 4 semanas anteriores — melhorando ou piorando?
-  function _diasAtras(n){ var d=new Date(hoje); d.setDate(d.getDate()-n); return d.toISOString().slice(0,10); }
-  var ultimas4 = C.filter(function(c){ return contratadoBruto(c) && c.data_contratacao && c.data_contratacao>=_diasAtras(28) && c.data_contratacao<=_diasAtras(0); }).length;
-  var anteriores4 = C.filter(function(c){ return contratadoBruto(c) && c.data_contratacao && c.data_contratacao>=_diasAtras(56) && c.data_contratacao<_diasAtras(28); }).length;
-  var tendenciaHtml = '';
-  if (ultimas4>0 || anteriores4>0) {
-    var deltaTend = ultimas4-anteriores4;
-    var corTend = deltaTend>0?'var(--wgreen-ok)':(deltaTend<0?'var(--wred)':'var(--wt3)');
-    var setaTend = deltaTend>0?'▲':(deltaTend<0?'▼':'＝');
-    var pctTend = anteriores4>0 ? ' ('+(deltaTend>=0?'+':'')+Math.round(deltaTend/anteriores4*100)+'%)' : '';
-    tendenciaHtml = '<div style="font-size:11px;color:var(--wt3);margin-top:6px;">Tendência: <span style="color:'+corTend+';font-weight:700;">'+setaTend+' '+ultimas4+'</span> nas últimas 4 semanas vs <b style="color:var(--wt2);">'+anteriores4+'</b> nas 4 anteriores'+pctTend+' — '+(deltaTend>0?'acelerando':(deltaTend<0?'desacelerando':'estável'))+'.</div>';
-  }
-
-  return '<div class="card" style="border-left:4px solid '+cor+';padding:16px 20px;margin-bottom:20px;">'
-    + '<div style="font-family:Oswald,sans-serif;font-size:15px;font-weight:600;color:var(--wt1);">'+icone+' '+texto+'</div>'
-    + tendenciaHtml
-  + '</div>';
-}
-
-// ════════ ABA 2026 — 2º Semestre ════════
-function renderAba2026(C) {
-  var ini = '2026-07-01', fim = '2026-12-31';
-  var assessoriaC = calcularPeriodo(C, ini, fim, function(c){ return c.vaga==='Assessor'; });
-  var futureC = calcularPeriodo(C, ini, fim, ehFuture);
-  var vsbC = calcularPeriodo(C, ini, fim, ehVSB);
-
-  var metaA = PARAMS.meta_h2_assessoria;
-  var metaFu = PARAMS.meta_h2_future!=null ? PARAMS.meta_h2_future : Math.round((PARAMS.meta_h2_future_vsb||60)/2);
-  var metaVsb = PARAMS.meta_h2_vsb!=null ? PARAMS.meta_h2_vsb : (PARAMS.meta_h2_future_vsb||60)-metaFu;
-  var metaF = metaFu + metaVsb; // total combinado — usado só como referência (Funil Necessário e meta geral)
-  var metaT = PARAMS.meta_2026_total || (metaA+metaF);
-
-  var contratadoA = assessoriaC.contratados.length;
-  var contratadoFu = futureC.contratados.length, contratadoVsb = vsbC.contratados.length;
-  var contratadoTotal = contratadoA + contratadoFu + contratadoVsb;
-
-  var gapA = Math.max(0, metaA-contratadoA);
-  var gapFu = Math.max(0, metaFu-contratadoFu), gapVsb = Math.max(0, metaVsb-contratadoVsb);
-  var gapF = gapFu + gapVsb;
-
-  var linhasFrente = '<tr><td><b>Assessoria</b></td><td>'+contratadoA+'</td><td>'+assessoriaC.trabalhando.length+'</td><td>'+metaA+'</td>'+_pctCols(contratadoA,metaA)+'<td style="width:130px;">'+_barra(contratadoA,metaA,contratadoA>=metaA?'green':'gold')+'</td><td>'+gapA+'</td></tr>'
-    + '<tr><td><b>Future</b></td><td>'+contratadoFu+'</td><td>'+futureC.trabalhando.length+'</td><td>'+metaFu+'</td>'+_pctCols(contratadoFu,metaFu)+'<td style="width:130px;">'+_barra(contratadoFu,metaFu,contratadoFu>=metaFu?'green':'gold')+'</td><td>'+gapFu+'</td></tr>'
-    + '<tr><td><b>Vem Ser Blue</b></td><td>'+contratadoVsb+'</td><td>'+vsbC.trabalhando.length+'</td><td>'+metaVsb+'</td>'+_pctCols(contratadoVsb,metaVsb)+'<td style="width:130px;">'+_barra(contratadoVsb,metaVsb,contratadoVsb>=metaVsb?'green':'gold')+'</td><td>'+gapVsb+'</td></tr>';
-
-  var trabalhandoTotalFrentes = assessoriaC.trabalhando.length + futureC.trabalhando.length + vsbC.trabalhando.length;
-  var metaSomaFrentes = metaA + metaFu + metaVsb;
-  var gapSomaFrentes = gapA + gapFu + gapVsb;
-  linhasFrente += _linhaTotal('Total', [
-    '<td>'+contratadoTotal+'</td>',
-    '<td>'+trabalhandoTotalFrentes+'</td>',
-    '<td>'+metaSomaFrentes+'</td>',
-    _pctCols(contratadoTotal, metaSomaFrentes),
-    '<td style="width:130px;">'+_barra(contratadoTotal,metaSomaFrentes,contratadoTotal>=metaSomaFrentes?'green':'gold')+'</td>',
-    '<td>'+gapSomaFrentes+'</td>'
-  ]);
-
-  var html = renderDiagnostico(C, ini, fim, contratadoTotal, metaT, 'dezembro/2026');
-
-  html += _bloco(1, 'Contratações', 'O que já entrou: quanto, quando, onde e com que qualidade');
-
-  html += '<div class="sh"><span class="sn">01</span><span class="st">Operação Imediata — 2º Semestre 2026</span><span class="ss">Meta: 60+60=120 (diretoria) · referência oficial do plano: '+metaT+'</span></div>'
-    + '<div class="card"><table><thead><tr><th>Frente</th><th>Contratado</th><th>Trabalhando</th><th>Meta</th><th>%Ating.</th><th>%Falt.</th><th>Progresso</th><th>Gap</th></tr></thead><tbody>'+linhasFrente+'</tbody></table></div>';
-
-  html += renderResumoBrutoLiquido('02', C, ini, fim, '2º Semestre 2026', function(c){ return c.vaga==='Assessor' || ehFuture(c) || ehVSB(c); });
-  html += renderPaceMensal('03', C, [{y:2026,m:7,l:'Julho'},{y:2026,m:8,l:'Agosto'},{y:2026,m:9,l:'Setembro'},{y:2026,m:10,l:'Outubro'},{y:2026,m:11,l:'Novembro'},{y:2026,m:12,l:'Dezembro'}], [
-    {label:'Assessoria', filtro:function(c){return c.vaga==='Assessor';}},
-    {label:'Future', filtro:ehFuture},
-    {label:'Vem Ser Blue', filtro:ehVSB}
-  ]);
-  html += renderPracas('04', C, ini, fim);
-  html += renderQualidade('05', C, ini, fim);
-  html += renderCusto('06', C, ini, fim);
-
-  html += _bloco(2, 'Funil de Leads', 'O que está no pipeline agora — o motor que vai gerar as próximas contratações');
-  html += renderProfundidadeFunil('07', C);
-  html += renderTempoCiclo('08', C, ini, fim);
-
-  html += _bloco(3, 'Hunters', 'Quem está entregando, e o quanto o ritmo depende de cada um');
-  html += renderConcentracaoEPace('09', C, ini, fim, metaT);
-
-  html += _bloco(4, 'O Que Falta', 'O gap até a meta, e o que fazer pra fechá-lo');
-  html += renderFunilNecessario('10', C, [{label:'Assessoria', filtro:function(c){return c.vaga==='Assessor';}, gap:gapA},{label:'Future', filtro:ehFuture, gap:gapFu},{label:'Vem Ser Blue', filtro:ehVSB, gap:gapVsb}]);
-  html += renderCapacidade('11', C, ini, fim, metaT);
-  html += renderSimulador('12', C, ini, fim, metaT, '2026');
-
-  html += _bloco(5, 'Apêndice', 'Confiabilidade dos números usados acima');
-  html += renderSaudeDados('13', C, ini, fim);
-  return html;
-}
-
-// ════════ ABA 2027 / 2028 — Ano Cheio (4 frentes) ════════
-function renderAbaAno(C, ano) {
-  var metaTotal901 = PARAMS.meta_36m_gerentes_banco + PARAMS.meta_36m_als_xp + PARAMS.meta_36m_future + PARAMS.meta_36m_als_fusao;
-  var metaAnoOficial = ano===2027 ? PARAMS.meta_2027_total : PARAMS.meta_2028_total; // 390 — número exato da diretoria, bate 121+390+390=901
-
-  var FRENTES_DEF = [
-    { key:'gb', label:'Gerentes de Banco', metaOrig:PARAMS.meta_36m_gerentes_banco, real:true, filtro:ehGerenteBanco },
-    { key:'xp', label:'Als XP', metaOrig:PARAMS.meta_36m_als_xp, real:true, filtro:ehAlsXP },
-    { key:'fu', label:'Future', metaOrig:PARAMS.meta_36m_future, real:true, filtro:ehFuture },
-    { key:'ma', label:'Als Fusão', metaOrig:PARAMS.meta_36m_als_fusao, real:false, filtro:ehMA }
-  ];
-  // Meta de cada frente pro ano = meta oficial do ano (390) rateada na mesma proporção do plano original (450/80/225/146)
-  FRENTES_DEF.forEach(function(f){
-    f.metaPorAno = metaTotal901 ? (f.metaOrig/metaTotal901)*metaAnoOficial : 0;
-    f.metaPorSemestre = f.metaPorAno / 2;
-  });
-
-  function tabelaSemestre(semLabel, ini, fim) {
-    var linhas = FRENTES_DEF.map(function(f){
-      var metaSem = Math.round(f.metaPorSemestre);
-      var dados = f.real ? calcularPeriodo(C, ini, fim, f.filtro) : { contratados:[], trabalhando:[] };
-      var contratado = dados.contratados.length, trabalhando = dados.trabalhando.length;
-      var tagOrigem = f.real ? '<span class="tag-ok">ao vivo</span>' : '<span class="tag-manual">manual</span>';
-      var gap = Math.max(0, metaSem-contratado);
-      return '<tr><td><b>'+f.label+'</b></td><td>'+contratado+'</td><td>'+trabalhando+'</td><td>'+metaSem+'</td>'+_pctCols(contratado,metaSem)+'<td style="width:110px;">'+_barra(contratado,metaSem,contratado>=metaSem?'green':'gold')+'</td><td>'+gap+'</td><td>'+tagOrigem+'</td></tr>';
-    }).join('');
-    var metaTotalSem = FRENTES_DEF.reduce(function(s,f){ return s+Math.round(f.metaPorSemestre); },0);
-    var contratadoTotalSem = FRENTES_DEF.reduce(function(s,f){ return s+(f.real?calcularPeriodo(C,ini,fim,f.filtro).contratados.length:0); },0);
-    var trabalhandoTotalSem = FRENTES_DEF.reduce(function(s,f){ return s+(f.real?calcularPeriodo(C,ini,fim,f.filtro).trabalhando.length:0); },0);
-    var gapTotalSem = Math.max(0, metaTotalSem-contratadoTotalSem);
-    linhas += _linhaTotal('Total', [
-      '<td>'+contratadoTotalSem+'</td>',
-      '<td>'+trabalhandoTotalSem+'</td>',
-      '<td>'+metaTotalSem+'</td>',
-      _pctCols(contratadoTotalSem, metaTotalSem),
-      '<td style="width:110px;">'+_barra(contratadoTotalSem,metaTotalSem,contratadoTotalSem>=metaTotalSem?'green':'gold')+'</td>',
-      '<td>'+gapTotalSem+'</td>',
-      '<td></td>'
-    ]);
-    return '<div class="card"><div style="font-family:Oswald,sans-serif;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--wgold);margin-bottom:10px;">'+semLabel+' <span style="color:var(--wt3);font-weight:400;">('+contratadoTotalSem+'/'+metaTotalSem+' contratados no período)</span></div>'
-      + '<table><thead><tr><th>Frente</th><th>Contratado</th><th>Trabalhando</th><th>Meta</th><th>%Ating.</th><th>%Falt.</th><th>Progresso</th><th>Gap</th><th>Origem</th></tr></thead><tbody>'+linhas+'</tbody></table></div>';
-  }
-
-  var ini1 = ano+'-01-01', fim1 = ano+'-06-30', ini2 = ano+'-07-01', fim2 = ano+'-12-31';
-  var contratadoAnoTotal = FRENTES_DEF.reduce(function(s,f){ return s+(f.real?calcularPeriodo(C,ini1,fim2,f.filtro).contratados.length:0); },0);
-
-  var html = renderDiagnostico(C, ini1, fim2, contratadoAnoTotal, metaAnoOficial, 'dezembro/'+ano);
-
-  html += '<div class="sh"><span class="sn">01</span><span class="st">Mapa Estratégico — '+ano+'</span><span class="ss">Meta oficial do ano: '+metaAnoOficial+' · rateada nas 4 frentes na proporção 450/80/225/146</span></div>'
-    + '<div class="row cols-4">'
-      + '<div class="kpi"><div class="kpi-label">Meta Total do Plano</div><div class="kpi-value">'+metaTotal901+'</div><div class="kpi-sub">soma das 4 frentes, 2026-2ºS a 2028</div></div>'
-      + '<div class="kpi"><div class="kpi-label">Meta 2026 (2ºS)</div><div class="kpi-value">'+(PARAMS.meta_2026_total||121)+'</div><div class="kpi-sub">referência oficial</div></div>'
-      + '<div class="kpi"><div class="kpi-label">Meta de '+ano+'</div><div class="kpi-value">'+metaAnoOficial+'</div><div class="kpi-sub">número exato da diretoria</div></div>'
-      + '<div class="kpi"><div class="kpi-label">Contratado em '+ano+'</div><div class="kpi-value">'+contratadoAnoTotal+'</div><div class="kpi-sub">'+Math.round(metaAnoOficial?contratadoAnoTotal/metaAnoOficial*100:0)+'% da meta do ano</div></div>'
-    + '</div>'
-    + tabelaSemestre(ano+' — 1º Semestre', ini1, fim1)
-    + tabelaSemestre(ano+' — 2º Semestre', ini2, fim2);
-
-  html += _bloco(1, 'Contratações', 'O que já entrou: quanto, quando, onde e com que qualidade');
-
-  html += renderResumoBrutoLiquido('02', C, ini1, fim2, ano+' (ano cheio)', function(c){ return ehGerenteBanco(c) || ehAlsXP(c) || ehFuture(c) || ehMA(c); });
-  html += renderPaceMensal('03', C, [1,2,3,4,5,6,7,8,9,10,11,12].map(function(m){ return {y:ano,m:m,l:['Jan','Fev','Mar','Abr','Mai','Jun','Jul','Ago','Set','Out','Nov','Dez'][m-1]}; }), [
-    {label:'Gerentes de Banco', filtro:ehGerenteBanco},
-    {label:'Als XP', filtro:ehAlsXP},
-    {label:'Future', filtro:ehFuture},
-    {label:'Als Fusão', filtro:ehMA}
-  ]);
-  html += renderPracas('04', C, ini1, fim2);
-  html += renderQualidade('05', C, ini1, fim2);
-  html += renderCusto('06', C, ini1, fim2);
-
-  html += _bloco(2, 'Funil de Leads', 'O que está no pipeline agora — o motor que vai gerar as próximas contratações');
-  html += renderProfundidadeFunil('07', C);
-  html += renderTempoCiclo('08', C, ini1, fim2);
-
-  html += _bloco(3, 'Hunters', 'Quem está entregando, e o quanto o ritmo depende de cada um');
-  html += renderConcentracaoEPace('09', C, ini1, fim2, Math.round(FRENTES_DEF[0].metaPorAno+FRENTES_DEF[1].metaPorAno+FRENTES_DEF[2].metaPorAno));
-
-  html += _bloco(4, 'O Que Falta', 'O gap até a meta, e o que fazer pra fechá-lo');
-  html += renderFunilNecessario('10', C, [
-    { label:'Gerentes de Banco', filtro:ehGerenteBanco, gap:Math.round(Math.max(0,FRENTES_DEF[0].metaPorAno-calcularPeriodo(C,ini1,fim2,ehGerenteBanco).contratados.length)) },
-    { label:'Als XP', filtro:ehAlsXP, gap:Math.round(Math.max(0,FRENTES_DEF[1].metaPorAno-calcularPeriodo(C,ini1,fim2,ehAlsXP).contratados.length)) },
-    { label:'Future', filtro:ehFuture, gap:Math.round(Math.max(0,FRENTES_DEF[2].metaPorAno-calcularPeriodo(C,ini1,fim2,ehFuture).contratados.length)) }
-  ]);
-  html += renderCapacidade('11', C, ini1, fim2, Math.round(FRENTES_DEF[0].metaPorAno+FRENTES_DEF[1].metaPorAno+FRENTES_DEF[2].metaPorAno));
-  html += renderSimulador('12', C, ini1, fim2, metaAnoOficial, String(ano));
-
-  html += _bloco(5, 'Apêndice', 'Confiabilidade dos números usados acima');
-  html += renderSaudeDados('13', C, ini1, fim2);
-  return html;
-}
-
-// ════════ Pace Mensal (genérico) ════════
-// canais = [{label, filtro}] — quebra o "Contratado" de cada mês por frente (Assessoria/
-// Future/Vem Ser Blue na aba 2026; Gerentes de Banco/Als XP/Future/Als Fusão na aba anual).
-function renderPaceMensal(numSec, C, meses, canais) {
-  canais = canais || [];
-  // "Contratado (Total)" e "Trabalhando" ficam escopados à UNIÃO dos canais — nunca conta
-  // vaga fora do plano (ex: Líder, Broker) e nunca dá número diferente da soma das colunas
-  // ao lado, que era exatamente a inconsistência (70 vs 57) entre esta seção e a 01/02.
-  var escopoFiltro = function(c){ return canais.some(function(cn){ return cn.filtro(c); }); };
-  var totalContratado = 0, totalTrabalhando = 0, totalForaEscopo = 0;
-  var totalPorCanal = canais.map(function(){ return 0; });
-  var linhas = meses.map(function(m){
-    var mm = String(m.m).padStart(2,'0');
-    var prefixo = m.y+'-'+mm;
-    var doMesTudo = C.filter(function(c){ return contratadoBruto(c) && c.data_contratacao && c.data_contratacao.slice(0,7)===prefixo; });
-    var doMes = doMesTudo.filter(escopoFiltro);
-    var contratado = doMes.length;
-    totalForaEscopo += (doMesTudo.length - doMes.length);
-    var trabalhando = C.filter(function(c){ return trabalhandoLiquido(c) && c.data_inicio && c.data_inicio.slice(0,7)===prefixo && escopoFiltro(c); }).length;
-    totalContratado += contratado; totalTrabalhando += trabalhando;
-    var celulasCanal = canais.map(function(cn, i){
-      var n = doMes.filter(cn.filtro).length;
-      totalPorCanal[i] += n;
-      return '<td>'+n+'</td>';
-    }).join('');
-    var futuro = new Date() < new Date(m.y, m.m-1, 1);
-    return '<tr'+(futuro?' style="opacity:.45;"':'')+'><td><b>'+m.l+'/'+m.y+'</b>'+(futuro?' <span style="font-size:9px;color:var(--wt4);">(ainda não chegou)</span>':'')+'</td>'+celulasCanal+'<td><b>'+contratado+'</b></td><td>'+trabalhando+'</td></tr>';
-  }).join('');
-  var celulasTotalPorCanal = totalPorCanal.map(function(n){ return '<td>'+n+'</td>'; });
-  linhas += _linhaTotal('Total', celulasTotalPorCanal.concat(['<td>'+totalContratado+'</td>', '<td>'+totalTrabalhando+'</td>']));
-  var thsCanal = canais.map(function(cn){ return '<th>'+esc(cn.label)+'</th>'; }).join('');
-  var avisoForaEscopo = totalForaEscopo > 0
-    ? '<div class="nota" style="border-left-color:var(--wblue);">ℹ️ Mais '+totalForaEscopo+' contratação(ões) no período em vagas fora do plano (não aparecem aqui nem na seção 01/02 — ver aviso na seção 02).</div>'
-    : '';
-  return '<div class="sh"><span class="sn">'+numSec+'</span><span class="st">Pace Mensal</span><span class="ss">Contratado (assinou) por canal vs. Trabalhando (começou), mês a mês</span></div>'
-    + '<div class="card"><table><thead><tr><th>Mês</th>'+thsCanal+'<th>Contratado (Total)</th><th>Trabalhando</th></tr></thead><tbody>'+linhas+'</tbody></table>'
-    + avisoForaEscopo
-    + '</div>';
-}
-
-// ════════ Praças — Alvo + Demais ════════
-function renderPracas(numSec, C, ini, fim) {
-  var relevantes = C.filter(function(c){ return (c.vaga==='Assessor' || ehFuture(c) || ehVSB(c)) && contratadoBruto(c) && c.data_contratacao && c.data_contratacao>=ini && c.data_contratacao<=fim; });
-  var porPraca = {};
-  relevantes.forEach(function(c){
-    var key = (c.praca||'Sem praça') + '|' + c.vaga;
-    if (!porPraca[key]) porPraca[key] = { praca:c.praca||'Sem praça', vaga:c.vaga, total:0, trabalhando:0 };
-    porPraca[key].total++;
-    if (trabalhandoLiquido(c)) porPraca[key].trabalhando++;
-  });
-  var linhas = Object.keys(porPraca).map(function(k){ return porPraca[k]; });
-  linhas.forEach(function(l){ l.isAlvo = (l.vaga==='Assessor' && PRACAS_ALVO_ASSESSORIA.indexOf(cidadeDe(l.praca))>-1) || l.vaga==='Future' || l.vaga==='Vem ser Blue'; });
-  linhas.sort(function(a,b){ if (a.isAlvo!==b.isAlvo) return a.isAlvo?-1:1; return b.total-a.total; });
-
-  var corpo = linhas.map(function(l){
-    var vagaLbl = l.vaga==='Assessor'?'Assessoria':(l.vaga==='Future'?'Future':'Vem Ser Blue');
-    return '<tr><td>'+(l.isAlvo?'<span style="color:var(--wgold);">★</span> ':'')+'<b>'+esc(l.praca.replace(/^Blue3\s*[-–]\s*/i,''))+'</b></td><td style="color:var(--wt3);">'+vagaLbl+'</td><td>'+l.total+'</td><td>'+l.trabalhando+'</td></tr>';
-  });
-
-  var totalContratadoPracas = linhas.reduce(function(s,l){ return s+l.total; },0);
-  var totalTrabalhandoPracas = linhas.reduce(function(s,l){ return s+l.trabalhando; },0);
-  var totalRowPracas = _linhaTotal('Total', ['<td></td>', '<td>'+totalContratadoPracas+'</td>', '<td>'+totalTrabalhandoPracas+'</td>']);
-
-  var tabelaHtml = corpo.length
-    ? _tabelaExpandivel('<tr><th>Praça</th><th>Canal</th><th>Contratado</th><th>Trabalhando</th></tr>', corpo, 10, totalRowPracas)
-    : '<table><tbody><tr><td colspan="4" style="text-align:center;color:var(--wt4);padding:16px;">Sem contratação no período</td></tr></tbody></table>';
-
-  return '<div class="sh"><span class="sn">'+numSec+'</span><span class="st">Praças — Alvo e Demais</span><span class="ss"><span style="color:var(--wgold);">★</span> = praça-alvo · contratados no período · ordenado por volume · '+linhas.length+' praça(s)</span></div>'
-    + '<div class="card">'+tabelaHtml+'</div>';
-}
-
-// ════════ Funil Necessário ════════
-function renderFunilNecessario(numSec, C, canais) {
-  var gapTotal = 0, necessariosTotal = 0, faltaDadoAlgum = false;
-  var linhas = canais.map(function(cn){
-    var doCanal = C.filter(cn.filtro);
-    var aprovados = doCanal.filter(contratadoBruto).length;
-    var taxa = doCanal.length ? (aprovados/doCanal.length*100) : null;
-    var necessarios = (taxa && taxa>0) ? Math.ceil(Number((cn.gap/(taxa/100)).toFixed(4))) : null;
-    gapTotal += cn.gap;
-    if (necessarios!==null) necessariosTotal += necessarios; else faltaDadoAlgum = true;
-    return '<tr><td><b>'+cn.label+'</b></td><td>'+cn.gap+'</td><td>'+(taxa!==null?taxa.toFixed(1)+'%':'—')+'</td><td style="color:var(--wgold);font-weight:700;">'+(necessarios!==null?necessarios+' candidatos':'<span style="color:var(--wt4);">sem dado suficiente</span>')+'</td></tr>';
-  }).join('');
-  linhas += _linhaTotal('Total', [
-    '<td>'+gapTotal+'</td>',
-    '<td></td>',
-    '<td style="color:var(--wgold);">'+necessariosTotal+' candidatos'+(faltaDadoAlgum?' <span style="font-size:9px;color:var(--wt4);font-weight:400;">(parcial — falta dado em pelo menos 1 frente)</span>':'')+'</td>'
-  ]);
-
-  return '<div class="sh"><span class="sn">'+numSec+'</span><span class="st">Funil Necessário</span><span class="ss">Quantos candidatos novos precisam entrar, na conversão histórica de cada frente</span></div>'
-    + '<div class="card"><table><thead><tr><th>Frente</th><th>Gap Restante</th><th>Taxa Conversão Histórica</th><th>Precisam Entrar no Funil</th></tr></thead><tbody>'+linhas+'</tbody></table>'
-      + '<div class="nota">📐 Conta: gap ÷ taxa de conversão histórica (todo o histórico do CRM). Assume que a conversão futura se comporta como a passada.</div>'
-    + '</div>';
-}
-
-// ════════ Capacidade Necessária ════════
-function renderCapacidade(numSec, C, ini, fim, metaPeriodo) {
-  var comHunter = C.filter(function(c){ return c.hunter && contratadoBruto(c) && c.data_contratacao; });
-  var porHunter = {};
-  comHunter.forEach(function(c){
-    var h = c.hunter;
-    if (!porHunter[h]) porHunter[h] = { total:0, meses:{} };
-    porHunter[h].total++;
-    porHunter[h].meses[c.data_contratacao.slice(0,7)] = true;
-  });
-  var nomes = Object.keys(porHunter);
-  var mediaGeral = nomes.length ? nomes.reduce(function(s,h){ var r=porHunter[h]; var m=Object.keys(r.meses).length; return s+(m?r.total/m:0); },0) / nomes.length : 0;
-
-  if (!mediaGeral) {
-    return '<div class="sh"><span class="sn">'+numSec+'</span><span class="st">Capacidade Necessária</span></div><div class="card"><div style="padding:10px 0;color:var(--wt4);">Sem dado histórico suficiente de hunter × contratação.</div></div>';
-  }
-
-  var contratadoPeriodo = C.filter(function(c){ return contratadoBruto(c) && c.data_contratacao && c.data_contratacao>=ini && c.data_contratacao<=fim; }).length;
-  var gap = Math.max(0, metaPeriodo - contratadoPeriodo);
-  var hunterMes = gap / mediaGeral;
-
-  return '<div class="sh"><span class="sn">'+numSec+'</span><span class="st">Capacidade Necessária</span><span class="ss">Capacidade média real: <b style="color:var(--wt1);">'+mediaGeral.toFixed(2)+' contratações/mês/hunter</b> · <span class="tag-ok">ao vivo</span></span></div>'
-    + '<div class="row cols-3">'
-      + '<div class="kpi"><div class="kpi-label">Gap do Período</div><div class="kpi-value">'+gap+'</div><div class="kpi-sub">contratações que faltam</div></div>'
-      + '<div class="kpi"><div class="kpi-label">Capacidade Necessária</div><div class="kpi-value">'+hunterMes.toFixed(1)+'</div><div class="kpi-sub">hunters-mês adicionais</div></div>'
-      + '<div class="kpi"><div class="kpi-label">Hunters Ativos Hoje</div><div class="kpi-value">'+nomes.length+'</div><div class="kpi-sub">com histórico de contratação</div></div>'
-    + '</div>'
-    + '<div class="card"><div class="nota">📐 Capacidade média = contratações de cada hunter ÷ meses em que ele realmente teve pelo menos 1 contratação (não meses corridos).</div></div>';
-}
-
-// ════════ Hunters — Concentração de Risco e Pace ════════
-function renderConcentracaoEPace(numSec, C, ini, fim, metaPeriodo) {
-  var comHunter = C.filter(function(c){ return c.hunter && contratadoBruto(c) && c.data_contratacao && c.data_contratacao>=ini && c.data_contratacao<=fim; });
-  var porHunter = {};
-  comHunter.forEach(function(c){ porHunter[c.hunter] = (porHunter[c.hunter]||0)+1; });
-  var nomes = Object.keys(porHunter).sort(function(a,b){ return porHunter[b]-porHunter[a]; });
-  var total = comHunter.length;
-
-  if (!total) {
-    return '<div class="sh"><span class="sn">'+numSec+'</span><span class="st">Hunters — Concentração e Pace</span></div><div class="card"><div style="padding:10px 0;color:var(--wt4);">Sem contratação com hunter atribuído no período.</div></div>';
-  }
-
-  var top3 = nomes.slice(0,3);
-  var top3Total = top3.reduce(function(s,h){ return s+porHunter[h]; },0);
-  var concentracao = Math.round(top3Total/total*100);
-  var risco = concentracao>=60 ? {cor:'var(--wred)', label:'ALTO'} : (concentracao>=40 ? {cor:'var(--wgold)', label:'MODERADO'} : {cor:'var(--wgreen-ok)', label:'BAIXO'});
-
-  // Meta individual real, por hunter — vem da tabela hunter_metas (cadastrada no CRM,
-  // por hunter/ano/semestre/canal). Quando o hunter não tem meta configurada lá,
-  // cai pra cota implícita (meta do período ÷ nº de hunters ativos) como estimativa.
-  var metasReais = metasIndividuaisPeriodo(ini, fim);
-  var temAlgumaMetaReal = Object.keys(metasReais).length > 0;
-  var cotaImplicita = metaPeriodo / nomes.length;
-
-  var linhas = nomes.map(function(h){
-    var atual = porHunter[h];
-    var pctTotal = Math.round(atual/total*100);
-    var temMetaReal = metasReais[h] != null && metasReais[h] > 0;
-    var metaInd = temMetaReal ? metasReais[h] : cotaImplicita;
-    var pctCota = metaInd ? Math.round(atual/metaInd*100) : 0;
-    var status = pctCota>=100 ? {t:'No pace',c:'var(--wgreen-ok)'} : (pctCota>=60 ? {t:'Atenção',c:'var(--wgold)'} : {t:'Abaixo',c:'var(--wred)'});
-    var metaTxt = (temMetaReal ? metaInd : metaInd.toFixed(1)+' *');
-    // "% da Capacidade" = fatia de cada hunter no total de contratações do período — é
-    // a métrica de concentração de risco em si (a barrinha visualiza esse mesmo número,
-    // não é um dado à parte — por isso os dois vivem juntos na mesma coluna agora).
-    var celulaCapacidade = '<td>'+pctTotal+'%<div style="margin-top:5px;">'+_barra(atual,nomes.length?porHunter[nomes[0]]:1,'gold')+'</div></td>';
-    return '<tr><td><b>'+esc(h)+'</b></td><td>'+atual+'</td>'+celulaCapacidade+'<td>'+metaTxt+'</td>'+_pctCols(atual,metaInd)+'<td style="width:110px;">'+_barra(atual,metaInd,pctCota>=100?'green':'gold')+'</td><td style="color:'+status.c+';font-weight:700;">'+status.t+'</td></tr>';
-  });
-
-  var notaMeta = temAlgumaMetaReal
-    ? '<b>Meta Individual:</b> vem da meta real cadastrada por hunter (tabela de Metas de Hunters, no CRM), somando todos os canais no período. Hunter sem meta configurada lá aparece com <b>*</b> — nesse caso usamos a cota implícita (meta do período ÷ '+nomes.length+' hunters ativos) só como estimativa até a meta real ser cadastrada.'
-    : '<b>Meta Individual:</b> nenhum hunter deste período tem meta real cadastrada na tabela de Metas de Hunters (CRM) — todos os valores abaixo (marcados com <b>*</b>) são estimativa por cota implícita (meta do período ÷ '+nomes.length+' hunters ativos), não a meta de verdade atribuída a cada um.';
-
-  var metaIndSoma = nomes.reduce(function(s,h){ var mr=metasReais[h]; return s+((mr!=null&&mr>0)?mr:cotaImplicita); },0);
-  var totalRowHunters = _linhaTotal('Total', ['<td>'+total+'</td>', '<td>100%</td>', '<td>'+metaIndSoma.toFixed(1)+'</td>', _pctCols(total, metaIndSoma), '<td style="width:110px;"></td>', '<td></td>']);
-
-  return '<div class="sh"><span class="sn">'+numSec+'</span><span class="st">Hunters — Concentração de Risco e Pace</span><span class="ss">Top-3 respondem por <b style="color:'+risco.cor+';">'+concentracao+'%</b> da capacidade — risco <span style="color:'+risco.cor+';font-weight:700;">'+risco.label+'</span></span></div>'
-    + '<div class="card">' + _tabelaExpandivel('<tr><th>Hunter</th><th>Contratações</th><th>% da Capacidade (peso no total)</th><th>Meta Individual</th><th>%Ating.</th><th>%Falt.</th><th>Progresso</th><th>Status</th></tr>', linhas, 10, totalRowHunters)
-    + '<div class="nota">📐 <b>Concentração:</b> se '+concentracao+'% da capacidade depende de só '+top3.length+' pessoa(s), a saída ou afastamento de qualquer uma delas trava boa parte do ritmo — acima de 60% é risco alto. A coluna "% da Capacidade" é justamente essa fatia — quanto do total de contratações do período aquele hunter sozinho respondeu. '+notaMeta+'</div>'
-    + '</div>';
-}
-
-// ════════ Custo da Operação ════════
-function renderCusto(numSec, C, ini, fim) {
-  var doPeriodo = C.filter(function(c){ return contratadoBruto(c) && c.data_contratacao && c.data_contratacao>=ini && c.data_contratacao<=fim; });
-  var custos = doPeriodo.map(custoDoCandidato);
-  var brutoPeriodo = custos.reduce(function(s,c){ return s+c.bruto; },0);
-  var liquidoPeriodo = custos.reduce(function(s,c){ return s+c.liquido; },0);
-  var medioLiquido = doPeriodo.length ? liquidoPeriodo/doPeriodo.length : 0;
-
-  // Acumulado desde o início do plano (Set/2026) até o fim deste período — comparado ao alvo total da diretoria
-  var desdeInicio = C.filter(function(c){ return contratadoBruto(c) && c.data_contratacao && c.data_contratacao>='2026-09-01' && c.data_contratacao<=fim; });
-  var custosAcum = desdeInicio.map(custoDoCandidato);
-  var liquidoAcum = custosAcum.reduce(function(s,c){ return s+c.liquido; },0);
-  var alvoTotal = PARAMS.caixa_prevista_total; // negativo
-  var pctOrcamento = alvoTotal ? Math.min(999, Math.round(Math.abs(liquidoAcum)/Math.abs(alvoTotal)*100)) : 0;
-
-  return '<div class="sh"><span class="sn">'+numSec+'</span><span class="st">Custo da Operação</span><span class="ss">Piso×período + upfront + gatilhos, líquido de coparticipação · <span class="tag-ok">ao vivo</span></span></div>'
-    + '<div class="row cols-4">'
-      + '<div class="kpi"><div class="kpi-label">Custo Bruto do Período</div><div class="kpi-value" style="font-size:19px;">'+fmtR(brutoPeriodo)+'</div><div class="kpi-sub">antes de coparticipação</div></div>'
-      + '<div class="kpi"><div class="kpi-label">Custo Líquido do Período</div><div class="kpi-value" style="font-size:19px;">'+fmtR(liquidoPeriodo)+'</div><div class="kpi-sub">o que sai do caixa Blue3</div></div>'
-      + '<div class="kpi"><div class="kpi-label">Custo Médio / Contratação</div><div class="kpi-value" style="font-size:19px;">'+fmtR(medioLiquido)+'</div><div class="kpi-sub">líquido, por pessoa</div></div>'
-      + '<div class="kpi '+(pctOrcamento>100?'bad':(pctOrcamento>80?'warn':'ok'))+'"><div class="kpi-label">Orçamento Usado</div><div class="kpi-value">'+pctOrcamento+'%</div><div class="kpi-sub">de '+fmtR(alvoTotal)+' (acumulado desde set/26)</div></div>'
-    + '</div>'
-    + '<div class="card"><div class="nota">📐 Fórmula igual ao Simulador de Propostas: Custo Bruto = piso×período + upfront + todos os gatilhos. Líquido = bruto − coparticipação do parceiro. "Orçamento Usado" compara o líquido acumulado desde set/2026 com o teto de '+fmtR(alvoTotal)+' informado pela diretoria pro plano inteiro (set/26 a dez/28).</div></div>';
-}
-
-// ════════ Qualidade — Mix de Senioridade e AuC ════════
-function renderQualidade(numSec, C, ini, fim) {
-  var doPeriodo = C.filter(function(c){ return contratadoBruto(c) && c.data_contratacao && c.data_contratacao>=ini && c.data_contratacao<=fim; });
-
-  if (!doPeriodo.length) {
-    return '<div class="sh"><span class="sn">'+numSec+'</span><span class="st">Qualidade — Senioridade e AuC, por Canal</span></div><div class="card"><div style="padding:10px 0;color:var(--wt4);">Sem contratação no período.</div></div>';
-  }
-
-  var CANAIS_QUALIDADE = [
-    { label:'Assessoria', filtro:function(c){ return c.vaga==='Assessor'; } },
-    { label:'Vem Ser Blue', filtro:ehVSB },
-    { label:'Blue3 Future', filtro:ehFuture }
-  ];
-  var niveis = ['Sênior','Pleno','Júnior'];
-  var corNivel = { 'Sênior':'var(--wgreen-ok)', 'Pleno':'var(--wgold)', 'Júnior':'var(--wblue)' };
-
-  var blocos = CANAIS_QUALIDADE.map(function(canal){
-    var doCanal = doPeriodo.filter(canal.filtro);
-    var total = doCanal.length;
-    if (!total) {
-      return '<div style="margin-bottom:18px;"><div style="font-family:Oswald,sans-serif;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--wt2);margin-bottom:6px;">'+canal.label+'</div><div style="font-size:11px;color:var(--wt4);">Sem contratação no período.</div></div>';
-    }
-    var porNivel = {}; niveis.forEach(function(n){ porNivel[n]=0; });
-    var semNivel = 0;
-    doCanal.forEach(function(c){ if (porNivel[c.nivel]!=null) porNivel[c.nivel]++; else semNivel++; });
-
-    var aucValidos = doCanal.filter(function(c){ return c.auc_mm>0; });
-    var aucMedio = aucValidos.length ? aucValidos.reduce(function(s,c){ return s+c.auc_mm; },0)/aucValidos.length : 0;
-
-    var barraMix = niveis.filter(function(n){return porNivel[n]>0;}).map(function(n){
-      var p = Math.round(porNivel[n]/total*100);
-      return '<span style="display:inline-block;width:'+p+'%;background:'+corNivel[n]+';height:100%;"></span>';
-    }).join('') + (semNivel>0 ? '<span style="display:inline-block;width:'+Math.round(semNivel/total*100)+'%;background:var(--wt4);height:100%;"></span>' : '');
-
-    var legenda = niveis.filter(function(n){return porNivel[n]>0;}).map(function(n){
-      return '<span style="font-size:10px;color:var(--wt3);margin-right:14px;"><span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:'+corNivel[n]+';margin-right:5px;"></span>'+n+' · '+porNivel[n]+' ('+Math.round(porNivel[n]/total*100)+'%)</span>';
-    }).join('') + (semNivel>0 ? '<span style="font-size:10px;color:var(--wt4);">Sem nível · '+semNivel+'</span>' : '');
-
-    return '<div style="margin-bottom:18px;">'
-      + '<div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;">'
-        + '<span style="font-family:Oswald,sans-serif;font-size:11px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--wt2);">'+canal.label+'</span>'
-        + '<span style="font-size:10px;color:var(--wt3);">'+total+' contratado(s) · AuC médio '+(aucMedio?aucMedio.toFixed(1)+'MM':'—')+'</span>'
-      + '</div>'
-      + '<div style="display:flex;height:16px;border-radius:5px;overflow:hidden;margin-bottom:6px;border:1px solid var(--wrule);">'+barraMix+'</div>'
-      + '<div>'+legenda+'</div>'
-    + '</div>';
-  }).join('');
-
-  return '<div class="sh"><span class="sn">'+numSec+'</span><span class="st">Qualidade — Senioridade e AuC, por Canal</span><span class="ss">Volume não conta a história inteira — perfil de quem está entrando, canal a canal</span></div>'
-    + '<div class="card">' + blocos + '</div>';
-}
-
-// ════════ Simulador — E se eu contratar mais hunters? ════════
-function renderSimulador(numSec, C, ini, fim, metaPeriodo, idSim) {
-  var contratadoAtual = C.filter(function(c){ return contratadoBruto(c) && c.data_contratacao && c.data_contratacao>=ini && c.data_contratacao<=fim; }).length;
-  window['_simCtx_'+idSim] = { C:C, ini:ini, fim:fim, meta:metaPeriodo, atual:contratadoAtual };
-
-  return '<div class="sh"><span class="sn">'+numSec+'</span><span class="st">Simulador — E se eu contratar mais hunters?</span><span class="ss">Projeta o impacto de reforçar o time agora</span></div>'
-    + '<div class="card">'
-      + '<div style="display:flex;gap:16px;align-items:flex-end;flex-wrap:wrap;margin-bottom:14px;">'
-        + '<div><label style="display:block;font-size:9px;color:var(--wt3);margin-bottom:4px;font-family:Oswald,sans-serif;text-transform:uppercase;">Hunters adicionais</label><input type="number" id="sim-qtd-'+idSim+'" value="2" min="0" style="width:90px;padding:8px 10px;border:1px solid var(--wrule);border-radius:5px;background:var(--wbg);color:var(--wt1);font-family:DM Sans,sans-serif;"></div>'
-        + '<div><label style="display:block;font-size:9px;color:var(--wt3);margin-bottom:4px;font-family:Oswald,sans-serif;text-transform:uppercase;">A partir de quantos meses</label><input type="number" id="sim-meses-'+idSim+'" value="1" min="0" style="width:90px;padding:8px 10px;border:1px solid var(--wrule);border-radius:5px;background:var(--wbg);color:var(--wt1);font-family:DM Sans,sans-serif;"></div>'
-        + '<button class="btn-w" onclick="_rodarSimulador(\''+idSim+'\')">Simular</button>'
-      + '</div>'
-      + '<div id="sim-resultado-'+idSim+'"></div>'
-    + '</div>';
-}
-function _rodarSimulador(idSim) {
-  var ctx = window['_simCtx_'+idSim];
-  var qtd = parseInt(document.getElementById('sim-qtd-'+idSim).value,10) || 0;
-  var mesesAte = parseInt(document.getElementById('sim-meses-'+idSim).value,10) || 0;
-
-  var comHunter = ctx.C.filter(function(c){ return c.hunter && contratadoBruto(c) && c.data_contratacao; });
-  var porHunter = {};
-  comHunter.forEach(function(c){
-    if (!porHunter[c.hunter]) porHunter[c.hunter] = { total:0, meses:{} };
-    porHunter[c.hunter].total++;
-    porHunter[c.hunter].meses[c.data_contratacao.slice(0,7)] = true;
-  });
-  var mediaGeral = Object.keys(porHunter).length
-    ? Object.keys(porHunter).reduce(function(s,h){ var r=porHunter[h]; var m=Object.keys(r.meses).length; return s+(m?r.total/m:0); },0) / Object.keys(porHunter).length
-    : 0;
-
-  var hoje = new Date();
-  var fimData = new Date(ctx.fim+'T12:00:00');
-  var iniData = new Date(ctx.ini+'T12:00:00');
-  var mesesTotais = Math.max(1, Math.round((fimData-iniData)/(30.44*86400000))+1);
-  var mesesDecorridos = hoje < iniData ? 0 : (hoje > fimData ? mesesTotais : Math.max(1, Math.round((hoje-iniData)/(30.44*86400000))+1));
-  var mesesRestantes = Math.max(0, mesesTotais - mesesDecorridos);
-  var ritmoBase = mesesDecorridos > 0 ? ctx.atual/mesesDecorridos : 0;
-
-  var projecaoSemReforco = Math.round(ctx.atual + ritmoBase*mesesRestantes);
-  var mesesComReforco = Math.max(0, mesesRestantes - mesesAte);
-  var extraDoReforco = Math.round(qtd * mediaGeral * mesesComReforco);
-  var projecaoComReforco = projecaoSemReforco + extraDoReforco;
-
-  var el = document.getElementById('sim-resultado-'+idSim);
-  el.innerHTML = '<div class="row cols-3" style="margin-bottom:0;">'
-    + '<div class="kpi"><div class="kpi-label">Projeção Sem Reforço</div><div class="kpi-value">'+projecaoSemReforco+'</div><div class="kpi-sub">de '+ctx.meta+' na meta</div></div>'
-    + '<div class="kpi ok"><div class="kpi-label">Projeção Com Reforço</div><div class="kpi-value">'+projecaoComReforco+'</div><div class="kpi-sub">+'+extraDoReforco+' contratações extras estimadas</div></div>'
-    + '<div class="kpi '+(projecaoComReforco>=ctx.meta?'ok':'warn')+'"><div class="kpi-label">Resultado</div><div class="kpi-value" style="font-size:16px;">'+(projecaoComReforco>=ctx.meta?'Fecha a meta':'Gap de '+(ctx.meta-projecaoComReforco))+'</div><div class="kpi-sub">com '+qtd+' hunter(s) a partir de '+mesesAte+' mês(es)</div></div>'
-  + '</div>'
-  + '<div class="nota">📐 Conta: '+qtd+' hunter(s) × '+mediaGeral.toFixed(2)+' contratações/mês (capacidade média real) × '+mesesComReforco+' mês(es) de atuação = +'+extraDoReforco+'. Assume que o hunter novo atinge a capacidade média do time desde o primeiro mês — na prática, hunter novo costuma ter ramp-up, então isso é um teto otimista.</div>';
-}
-
-
-// ════════ Profundidade do Funil — Praças-Alvo ════════
-// Snapshot de HOJE (não do período): quantos candidatos estão de fato no pipeline
-// de cada praça-alvo agora, independente de quando eles vão converter.
-function renderProfundidadeFunil(numSec, C) {
-  var relevantes = C.filter(function(c){ return c.vaga==='Assessor' || ehFuture(c) || ehVSB(c); });
-  var porPraca = {};
-  relevantes.forEach(function(c){
-    var p = c.praca || 'Sem praça';
-    var isAlvo = (c.vaga==='Assessor' && PRACAS_ALVO_ASSESSORIA.indexOf(cidadeDe(p))>-1) || ehFuture(c) || ehVSB(c);
-    if (!isAlvo) return;
-    if (!porPraca[p]) porPraca[p] = { praca:p, vaga:c.vaga, prospeccao:0, qualificacao:0, negociacao:0, ativos:0 };
-    if (c.etapa==='Prospecção') porPraca[p].prospeccao++;
-    else if (c.etapa==='Qualificação') porPraca[p].qualificacao++;
-    else if (c.etapa==='Negociação') porPraca[p].negociacao++;
-    if (['Prospecção','Qualificação','Negociação'].indexOf(c.etapa)>-1) porPraca[p].ativos++;
-  });
-  var linhas = Object.keys(porPraca).map(function(k){ return porPraca[k]; }).sort(function(a,b){ return a.ativos-b.ativos; });
-  var criticas = linhas.filter(function(l){ return l.ativos===0; }).length;
-
-  if (!linhas.length) {
-    return '<div class="sh"><span class="sn">'+numSec+'</span><span class="st">Profundidade do Funil — Praças-Alvo</span></div><div class="card"><div style="padding:10px 0;color:var(--wt4);">Nenhuma praça-alvo com candidato registrado ainda.</div></div>';
-  }
-
-  var linhasHtml = linhas.map(function(l){
-    var vagaLbl = l.vaga==='Assessor'?'Assessoria':(l.vaga==='Future'?'Future':'Vem Ser Blue');
-    var critico = l.ativos===0;
-    return '<tr'+(critico?' style="background:rgba(179,58,58,.1);"':'')+'><td>'+(critico?'⚠️ ':'')+'<b>'+esc(l.praca.replace(/^Blue3\s*[-–]\s*/i,''))+'</b></td><td style="color:var(--wt3);">'+vagaLbl+'</td><td>'+l.prospeccao+'</td><td>'+l.qualificacao+'</td><td>'+l.negociacao+'</td><td style="font-weight:700;color:'+(critico?'var(--wred)':'var(--wt1)')+';">'+l.ativos+'</td></tr>';
-  });
-
-  var totalFunil = linhas.reduce(function(acc,l){
-    acc.prospeccao += l.prospeccao; acc.qualificacao += l.qualificacao; acc.negociacao += l.negociacao; acc.ativos += l.ativos;
-    return acc;
-  }, {prospeccao:0,qualificacao:0,negociacao:0,ativos:0});
-  var totalRowFunil = _linhaTotal('Total', ['<td></td>', '<td>'+totalFunil.prospeccao+'</td>', '<td>'+totalFunil.qualificacao+'</td>', '<td>'+totalFunil.negociacao+'</td>', '<td>'+totalFunil.ativos+'</td>']);
-
-  return '<div class="sh"><span class="sn">'+numSec+'</span><span class="st">Profundidade do Funil — Praças-Alvo</span><span class="ss">'+(criticas>0?('<b style="color:var(--wred);">⚠ '+criticas+' praça(s) sem ninguém no funil</b>'):'todas as praças-alvo têm gente no funil')+'</span></div>'
-    + '<div class="card">' + _tabelaExpandivel('<tr><th>Praça</th><th>Canal</th><th>Prospecção</th><th>Qualificação</th><th>Negociação</th><th>Total Ativo</th></tr>', linhasHtml, 10, totalRowFunil)
-    + '<div class="nota">📐 Isso é o funil de <b>hoje</b>, não do período — mostra onde tem gente pra converter agora. Praça com 0 no total ativo não vai gerar contratação nenhuma enquanto ninguém for prospectado ali, não importa a meta ou a conversão histórica.</div>'
-    + '</div>';
-}
-
-// ════════ Tempo de Ciclo — Realismo do Prazo ════════
-function renderTempoCiclo(numSec, C, ini, fim) {
-  var canaisFiltro = function(c){ return c.vaga==='Assessor' || ehFuture(c) || ehVSB(c); };
-  var convertidos = C.filter(function(c){ return canaisFiltro(c) && contratadoBruto(c) && c.data_entrada && c.data_contratacao; });
-  var ciclos = convertidos.map(function(c){
-    var d1 = new Date(c.data_entrada+'T12:00:00'), d2 = new Date(c.data_contratacao+'T12:00:00');
-    return Math.round((d2-d1)/86400000);
-  }).filter(function(d){ return d>=0 && d<=720; });
-  var cicloMedio = ciclos.length ? ciclos.reduce(function(s,d){return s+d;},0)/ciclos.length : null;
-
-  var hoje = new Date();
-  var fimData = new Date(fim+'T12:00:00');
-  var diasRestantes = Math.max(0, Math.round((fimData-hoje)/86400000));
-
-  var ativos = C.filter(function(c){ return canaisFiltro(c) && ['Prospecção','Qualificação','Negociação'].indexOf(c.etapa)>-1 && c.data_entrada; });
-
-  var comChance = 0, semChance = 0;
-  ativos.forEach(function(c){
-    if (cicloMedio===null) { comChance++; return; }
-    var d1 = new Date(c.data_entrada+'T12:00:00');
-    var projecao = new Date(d1.getTime() + cicloMedio*86400000);
-    if (projecao <= fimData) comChance++; else semChance++;
-  });
-
-  return '<div class="sh"><span class="sn">'+numSec+'</span><span class="st">Tempo de Ciclo — Realismo do Prazo</span><span class="ss">Ciclo médio histórico: '+(cicloMedio!==null?Math.round(cicloMedio)+' dias':'sem dado suficiente')+' · '+diasRestantes+' dias restantes</span></div>'
-    + '<div class="card">'
-      + '<div class="row cols-3" style="margin-bottom:0;">'
-        + '<div class="kpi"><div class="kpi-label">No Funil Ativo Agora</div><div class="kpi-value">'+ativos.length+'</div><div class="kpi-sub">Prospecção+Qualificação+Negociação</div></div>'
-        + '<div class="kpi ok"><div class="kpi-label">Com Chance Real de Fechar</div><div class="kpi-value">'+comChance+'</div><div class="kpi-sub">projeção de conversão dentro do prazo</div></div>'
-        + '<div class="kpi '+(semChance>0?'bad':'ok')+'"><div class="kpi-label">Improvável Fechar a Tempo</div><div class="kpi-value">'+semChance+'</div><div class="kpi-sub">no ciclo médio, passa do fim do período</div></div>'
-      + '</div>'
-      + '<div class="nota">📐 Pra cada candidato ativo, projetei a data de conversão como entrada + ciclo médio histórico'+(cicloMedio!==null?' ('+Math.round(cicloMedio)+' dias)':'')+'. Quem passa do fim do período nessa conta entra em "improvável" — é estimativa (candidatos específicos podem acelerar ou travar), mas dá o tamanho real do desafio, sem o otimismo puro da taxa de conversão.</div>'
-    + '</div>';
-}
-
-// ════════ Pace por Hunter Individual ════════
-// ════════ Saúde do Dado ════════
-function renderSaudeDados(numSec, C, ini, fim) {
-  var doPeriodo = C.filter(function(c){ return contratadoBruto(c) && c.data_contratacao && c.data_contratacao>=ini && c.data_contratacao<=fim; });
-  if (!doPeriodo.length) {
-    return '<div class="sh"><span class="sn">'+numSec+'</span><span class="st">Saúde do Dado</span></div><div class="card"><div style="padding:10px 0;color:var(--wt4);">Sem contratação no período.</div></div>';
-  }
-
-  var total = doPeriodo.length;
-  var comPiso = doPeriodo.filter(function(c){ return (c.piso||0)>0; }).length;
-  var comNivel = doPeriodo.filter(function(c){ return !!c.nivel; }).length;
-  var comPraca = doPeriodo.filter(function(c){ return !!c.praca; }).length;
-  var comAuc = doPeriodo.filter(function(c){ return (c.auc_mm||0)>0; }).length;
-
-  function linha(label, n) {
-    var pct = Math.round(n/total*100);
-    var cor = pct>=80?'var(--wgreen-ok)':(pct>=50?'var(--wgold)':'var(--wred)');
-    return '<tr><td><b>'+label+'</b></td><td>'+n+' de '+total+'</td><td style="font-weight:700;color:'+cor+';">'+pct+'%</td><td>'+_barra(n,total,pct>=80?'green':'gold')+'</td></tr>';
-  }
-
-  var pctPiso = Math.round(comPiso/total*100);
-  var alerta = pctPiso<70;
-
-  return '<div class="sh"><span class="sn">'+numSec+'</span><span class="st">Saúde do Dado</span><span class="ss">Confiabilidade dos números deste relatório, não uma métrica de resultado</span></div>'
-    + '<div class="card">'
-    + '<div class="nota" style="margin-bottom:14px;">📐 <b>Pra que serve esta seção:</b> todo número de Custo (seção 08) e de Qualidade — Mix de Senioridade e AuC (seção 06) sai de campos que o hunter preenche no CRM na hora da contratação. Se um campo estiver vazio, o cálculo simplesmente ignora aquele registro — o que <i>reduz</i> o total mostrado, sem avisar. Esta tabela mostra, campo a campo, quantos dos '+total+' contratados do período têm o dado necessário preenchido. Cobertura baixa (abaixo de 70-80%) é sinal de alerta: os números de cima podem estar subestimados, não porque a operação piorou, mas porque o CRM está incompleto.</div>'
-    + '<table><thead><tr><th>Campo</th><th>Preenchido</th><th>%</th><th>Cobertura</th></tr></thead><tbody>'
-      + linha('Piso (usado no Custo)', comPiso)
-      + linha('Nível/Senioridade (usado na Qualidade)', comNivel)
-      + linha('Praça', comPraca)
-      + linha('AuC / Meta de Captação', comAuc)
-    + '</tbody></table>'
-    + (alerta ? '<div class="nota" style="border-left-color:var(--wred);margin-top:10px;">⚠️ Só '+pctPiso+'% dos contratados têm piso preenchido — os números de Custo da Operação (seção 08) estão subestimados, calculados sobre uma base parcial. Vale cobrar o preenchimento no CRM antes de tomar decisão em cima desse número.</div>' : '<div class="nota" style="margin-top:10px;">📐 Cobertura de dado dentro do esperado — os números de Custo e Qualidade acima têm base sólida.</div>')
-    + '</div>';
-}
-
-function abrirEdicaoPremissas() {
-  var p = Object.assign({}, PARAMS);
-  // Fallback: se o banco ainda não tem as colunas novas (meta_h2_future/meta_h2_vsb),
-  // pré-preenche o formulário rateando a meta combinada antiga (meta_h2_future_vsb) ao meio.
-  if (p.meta_h2_future==null || p.meta_h2_vsb==null) {
-    var metaFuVsbAntiga = p.meta_h2_future_vsb || 60;
-    if (p.meta_h2_future==null) p.meta_h2_future = Math.round(metaFuVsbAntiga/2);
-    if (p.meta_h2_vsb==null) p.meta_h2_vsb = metaFuVsbAntiga - p.meta_h2_future;
-  }
-  var campos = [
-    ['meta_h2_assessoria','Meta H2 — Assessoria'], ['meta_h2_future','Meta H2 — Future'], ['meta_h2_vsb','Meta H2 — Vem Ser Blue'],
-    ['meta_36m_gerentes_banco','Meta Plano — Gerentes de Banco'], ['meta_36m_als_xp','Meta Plano — Als XP'],
-    ['meta_36m_future','Meta Plano — Future'], ['meta_36m_als_fusao','Meta Plano — Als Fusão'],
-    ['meta_2026_total','Meta Oficial 2026 (2ºS)'], ['meta_2027_total','Meta Oficial 2027'], ['meta_2028_total','Meta Oficial 2028'],
-    ['caixa_prevista_total','Caixa Prevista Total (R$, negativo)'],
-    ['turnover_pct','Turnover assumido (%)'], ['total_liquido_informado','Total líquido informado'],
-    ['tamanho_time_atual','Tamanho do time hoje'], ['ma_headcount_manual','Headcount M&A já trazido (manual)']
-  ];
-  var prev = document.getElementById('guerra-edit-overlay');
-  if (prev) prev.remove();
-
-  var ov = document.createElement('div');
-  ov.id = 'guerra-edit-overlay';
-  ov.style.cssText = 'position:fixed;inset:0;z-index:99999;background:rgba(0,0,0,.7);display:flex;align-items:center;justify-content:center;padding:20px;';
-  var campoHtml = campos.map(function(c){
-    var extra = '';
-    if (c[0] === 'ma_headcount_manual') {
-      extra = '<div style="font-size:10px;color:var(--wt3);margin-top:4px;">Soma automática das operações de M&A ativas hoje: <b style="color:var(--wgold);">'+MA_HEADCOUNT_AUTO+'</b> '
-        + '<button type="button" onclick="document.getElementById(\'edit-ma_headcount_manual\').value='+MA_HEADCOUNT_AUTO+'" style="margin-left:6px;background:none;border:1px solid var(--wrule);border-radius:4px;padding:2px 8px;font-size:9px;color:var(--wgold);cursor:pointer;">usar este valor</button></div>';
-    }
-    return '<div style="margin-bottom:10px;"><label style="display:block;font-size:10px;color:var(--wt3);margin-bottom:4px;font-family:Oswald,sans-serif;text-transform:uppercase;letter-spacing:.05em;">'+c[1]+'</label>'
-      + '<input type="number" id="edit-'+c[0]+'" value="'+(p[c[0]]!=null?p[c[0]]:0)+'" style="width:100%;padding:8px 10px;border:1px solid var(--wrule);border-radius:5px;background:var(--wbg);color:var(--wt1);font-family:DM Sans,sans-serif;font-size:13px;">'
-      + extra
-    + '</div>';
-  }).join('');
-  ov.innerHTML = '<div style="background:var(--wpanel);border:1px solid var(--wrule);border-radius:12px;max-width:480px;width:100%;max-height:85vh;overflow:auto;padding:24px;">'
-    + '<div style="font-family:Oswald,sans-serif;font-size:16px;font-weight:600;color:var(--wt1);text-transform:uppercase;letter-spacing:.04em;margin-bottom:4px;">Editar Premissas</div>'
-    + '<div style="font-size:11px;color:var(--wt3);margin-bottom:16px;">Alterações ficam salvas pra todo mundo que abrir a Sala de Guerra.</div>'
-    + campoHtml
-    + '<div style="display:flex;gap:10px;margin-top:16px;"><button class="btn-w" onclick="salvarPremissas()" style="flex:1;">Salvar</button><button class="btn-w2" onclick="document.getElementById(\'guerra-edit-overlay\').remove()">Cancelar</button></div>'
-  + '</div>';
-  ov.onclick = function(e){ if (e.target===ov) ov.remove(); };
-  document.body.appendChild(ov);
-}
-function salvarPremissas() {
-  var campos = ['meta_h2_assessoria','meta_h2_future','meta_h2_vsb','meta_36m_gerentes_banco','meta_36m_als_xp','meta_36m_future','meta_36m_als_fusao','turnover_pct','total_liquido_informado','tamanho_time_atual','ma_headcount_manual','meta_2026_total','meta_2027_total','meta_2028_total','caixa_prevista_total'];
-  var body = {};
-  campos.forEach(function(c){ body[c] = parseFloat(document.getElementById('edit-'+c).value) || 0; });
-  supaPatch('guerra_parametros?id=eq.1', body).then(function(r){
-    document.getElementById('guerra-edit-overlay').remove();
-    if (r && r[0]) {
-      // Supabase confirmou a gravação de verdade (devolveu a linha atualizada)
-      PARAMS = r[0];
-      mudarAba(ABA_ATUAL);
+  M.pf = { hunter:ORC.pf.hunter, ref:ORC.pf.ref, grupos:ORC.pf.turmas.map(function(t){ return grupo(t[0], t[1], { piso:t[2], meses:t[3] }); }) };
+  M.future = { hunter:ORC.future.hunter, ref:ORC.future.ref,
+    grupos:ORC.future.pracas.map(function(p){ return grupo(p[0], p[1], { al:p[2] }); }), pool:grupo(ORC.future.pool[0], ORC.future.pool[1]) };
+  M.esp = { hunter:ORC.esp.hunter, ref:ORC.esp.ref, grupos:ORC.esp.itens.map(function(i){ return grupo(i[0], i[1]); }), foraEsp:0 };
+  M.lideres = { slots:ORC.lideres.map(function(l){ return { label:l, on:false }; }), n:0 };
+
+  var lid = [];
+  contratados.slice().sort(function(a,b){ return String(a.data_contratacao) < String(b.data_contratacao) ? -1 : 1; }).forEach(function(c){
+    var f = frenteDe(c); if (f === 'ma') return;
+    var cid = cidadeDe(c.praca);
+    var hn = norm(c.hunter).split(/\s+/)[0];
+    var hk = HKEY[hn] || null;
+    var dentro = false, aplicavel = true;
+    if (f === 'assessoria') {
+      var achou = null, dono = null;
+      M.assessoria.forEach(function(h){ var g = achaPraca(h.grupos, cid); if (g && !achou) { achou = g; dono = h.key; } });
+      if (achou) encher(achou); else { M.semBox++; var kk = (c.praca||'sem praça').replace(/^Blue3\s*[-–]\s*/i,'')+' (Assessoria)'; M.fora[kk] = (M.fora[kk]||0) + 1; }
+      dentro = !!(achou && hk && dono === hk);
+    } else if (f === 'future') {
+      var g = achaPraca(M.future.grupos, cid);
+      if (g && g.filled < g.cap) { g.filled++; dentro = (FRENTE_HK[hk] === 'future'); }
+      else if (M.future.pool.filled < M.future.pool.cap) { M.future.pool.filled++; dentro = (FRENTE_HK[hk] === 'future'); }
+      else { M.future.pool.extra++; dentro = false; }
+    } else if (f === 'pf') {
+      var mes = parseInt(String(c.data_contratacao).slice(5,7),10);
+      var t = M.pf.grupos.filter(function(x){ return x.meses.indexOf(mes) > -1; })[0] || M.pf.grupos[0];
+      encher(t); dentro = (hk === 'rafaella');
+    } else if (f === 'lider') {
+      lid.push(c); aplicavel = false;
     } else {
-      // Devolveu 200 com lista vazia — normalmente é RLS bloqueando a escrita
-      // silenciosamente. Aplico na tela pra você não perder o que digitou, mas
-      // avisando que isso NÃO foi salvo de verdade no banco.
-      PARAMS = Object.assign({}, PARAMS, body);
-      mudarAba(ABA_ATUAL);
-      alert('⚠️ Os valores foram aplicados nesta tela, mas o Supabase não confirmou a gravação (devolveu sucesso vazio) — provavelmente RLS bloqueando a escrita. Ao recarregar a página, isso vai voltar ao valor antigo.\n\nRode esta linha no SQL Editor do Supabase:\nalter table guerra_parametros disable row level security;');
+      var it = itemEsp(c), ge = it ? M.esp.grupos.filter(function(x){ return x.label === it; })[0] : null;
+      if (ge) { encher(ge); dentro = (hk === 'esp'); } else { M.esp.foraEsp++; M.semBox++; dentro = false; }
     }
-  }).catch(function(){
-    PARAMS = Object.assign({}, PARAMS, body);
-    document.getElementById('guerra-edit-overlay').remove();
-    mudarAba(ABA_ATUAL);
-    alert('Não consegui salvar no banco (a tabela guerra_parametros existe?), mas apliquei os valores nesta tela.');
+    if (!aplicavel) return;
+    if (!hk) { M.semHunter++; return; }
+    M.H[hk].total++; if (dentro) M.H[hk].dentro++; else M.H[hk].fora++;
   });
+  M.lideres.n = lid.length;
+  M.lideres.slots.forEach(function(s,i){ s.on = i < lid.length; });
+  return M;
 }
 
+function demoFill(M){
+  var r = 0.31, seed = 7;
+  function rnd(){ seed = (seed*9301+49297) % 233280; return seed/233280; }
+  function fill(gs){ gs.forEach(function(g){ g.filled = Math.min(g.cap, Math.round(g.cap*(r*0.4 + rnd()*r*1.4))); }); }
+  M.assessoria.forEach(function(h){ fill(h.grupos); });
+  fill(M.pf.grupos); fill(M.future.grupos); fill([M.future.pool]); fill(M.esp.grupos);
+  M.future.grupos[0].extra = 1;
+  M.lideres.slots.forEach(function(s,i){ s.on = i < 2; }); M.lideres.n = 2;
+  // dispersão fictícia: no alvo = caixinhas preenchidas; fora = valor fixo por hunter
+  var fora = { eduarda:2, bianca:1, luzimar:3, thaymara:1, rafaella:0, juliana:2, daniela:1, sabrina:1, esp:2 };
+  var fo = soma(M.future.grupos.concat([M.future.pool])).ok, f1 = Math.round(fo*0.3), f2 = Math.round(fo*0.4);
+  var base = { eduarda:soma(M.assessoria[0].grupos).ok, bianca:soma(M.assessoria[1].grupos).ok, luzimar:soma(M.assessoria[2].grupos).ok, thaymara:soma(M.assessoria[3].grupos).ok,
+    rafaella:soma(M.pf.grupos).ok, juliana:f1, daniela:f2, sabrina:fo-f1-f2, esp:soma(M.esp.grupos).ok };
+  Object.keys(fora).forEach(function(k){ M.H[k] = { dentro:base[k], fora:fora[k], total:base[k]+fora[k] }; });
+}
+
+// ═════════ Totais ═════════
+function soma(gs){ var cap=0, ok=0, ex=0; gs.forEach(function(g){ cap+=g.cap; ok+=Math.min(g.filled,g.cap); ex+=g.extra; }); return { cap:cap, ok:ok, ex:ex, falta:cap-ok, pct:cap?Math.round(ok/cap*100):0 }; }
+function pc(a, b){ return b ? Math.round(a/b*100) : 0; }
+function linhas(M){
+  var defs = [];
+  M.assessoria.forEach(function(h){ defs.push({ key:h.key, hunter:h.hunter, frente:'Assessoria', ref:h.ref, grupos:h.grupos }); });
+  defs.push({ key:'rafaella', hunter:M.pf.hunter, frente:'Planejamento Financeiro', ref:M.pf.ref, grupos:M.pf.grupos });
+  ORC.future.hunters.forEach(function(f){ defs.push({ key:f[1], hunter:f[0], frente:'Blue3 Future · 1/3 das vagas', ref:f[2], grupos:M.future.grupos.concat([M.future.pool]), cap:ORC.future.vagasCada }); });
+  defs.push({ key:'esp', hunter:M.esp.hunter, frente:'Especialistas e Vem ser Blue', ref:M.esp.ref, grupos:M.esp.grupos });
+  return defs.map(function(d){
+    var cap = d.cap || soma(d.grupos).cap, H = M.H[d.key];
+    return { key:d.key, hunter:d.hunter, frente:d.frente, ref:d.ref, cap:cap, total:H.total, dentro:H.dentro, fora:H.fora,
+      falta:Math.max(0, cap-H.total), pct:pc(H.total, cap), pDentro:pc(H.dentro, H.total), pFora:pc(H.fora, H.total) };
+  });
+}
+function totais(L){
+  var T = { cap:0, total:0, dentro:0, fora:0 };
+  L.forEach(function(l){ T.cap += l.cap; T.total += l.total; T.dentro += l.dentro; T.fora += l.fora; });
+  T.falta = Math.max(0, T.cap - T.total); T.pct = pc(T.total, T.cap); T.pDentro = pc(T.dentro, T.total); T.pFora = pc(T.fora, T.total);
+  return T;
+}
+function esperado(){
+  var d = hoje(), ini = new Date(INI+'T00:00:00'), fim = new Date(FIM+'T23:59:59');
+  var e = (d - ini) / (fim - ini);
+  return Math.max(0, Math.min(1, e));
+}
+function statusDe(pct, esp){
+  if (esp <= 0) return { t:'Aguardando', c:'var(--wt3)' };
+  var rel = esp ? (pct/100)/esp : 1;
+  if (rel >= 1) return { t:'No pace', c:'var(--ok)' };
+  if (rel >= .6) return { t:'Atenção', c:'var(--wgold-br)' };
+  return { t:'Abaixo', c:'var(--wred)' };
+}
+function corBarra(pct, esp){ var s = statusDe(pct, esp); return s.t==='Aguardando' ? 'var(--wt4)' : (s.t==='No pace' ? 'var(--ok)' : (s.t==='Atenção' ? 'var(--wgold)' : 'var(--wred)')); }
+
+// ═════════ Render ═════════
+var ANTERIOR = {}; // para piscar caixinhas que acabaram de ficar verdes
+function caixas(g, idKey){
+  var ok = Math.min(g.filled, g.cap), h = '';
+  var prev = ANTERIOR[idKey+'_n'] != null ? ANTERIOR[idKey+'_n'] : ok;
+  for (var i=0;i<g.cap;i++) h += '<i class="bx'+(i<ok?' on':'')+((i<ok && i>=prev)?' new':'')+'"></i>';
+  for (var j=0;j<g.extra;j++) h += '<i class="bx ex"></i>';
+  ANTERIOR[idKey+'_n'] = ok;
+  return h;
+}
+function cols(cap){ return cap <= 13 ? cap : Math.ceil(cap/2); }
+function cartao(g, id){
+  var ok = Math.min(g.filled, g.cap);
+  var w = 'calc('+cols(g.cap)+' * (var(--b) + var(--g)) - var(--g))';
+  return '<div class="pcard"><div class="pl"><b>'+esc(g.label)+'</b><span class="pn'+(ok>=g.cap?' full':'')+'">'+ok+'/'+g.cap+(g.extra?' <span style="color:var(--wgold-br)">+'+g.extra+'</span>':'')+'</span></div>'
+    + '<div class="bxs" style="max-width:'+w+'">'+caixas(g,id)+'</div></div>';
+}
+function cabPainel(titulo, s, destaque){
+  return '<div class="ph"><span class="pt">'+titulo+'</span><span class="pc2">'+s.ok+' / '+s.cap+'<small>'+s.pct+'%</small></span></div>';
+}
+
+function render(M, meta){
+  var L = linhas(M), esp = esperado();
+  var T = totais(L);
+  var espN = Math.round(esp*100);
+  var st = statusDe(T.pct, esp);
+  var dias = Math.max(0, Math.ceil((new Date(FIM+'T23:59:59') - hoje())/86400000));
+  var fora = Object.keys(M.fora), nFora = M.semBox + M.semHunter;
+  var totalEx = 0;
+
+  var h = '';
+  
+
+  // Cabeçalho
+  h += '<div class="top"><div><div class="cv-row"><div class="cv-t">Sala de <span>Guerra</span></div><div class="badge-op"><span class="dot"></span>Operação em Curso · '+ANO+'</div></div>'
+    + '<div class="cv-s">Blue3 Expansão · Plano de Batalha '+ANO+' · '+T.cap+' vagas do orçamento'+(DEMO?' · <b style="color:#ff7a7a">DEMONSTRAÇÃO · DADOS FICTÍCIOS</b>':'')+'</div></div>'
+    + '<div class="kp">'
+      + '<div class="k ok"><div class="k-l">Contratados</div><div class="k-v">'+T.total+' <small>/ '+T.cap+'</small></div><div class="k-s">verde = contratado</div></div>'
+      + '<div class="k warn"><div class="k-l">Faltam</div><div class="k-v">'+T.falta+'</div><div class="k-s">branco = pendente</div></div>'
+      + '<div class="k info"><div class="k-l">Atingido</div><div class="k-v">'+T.pct+'<small>%</small></div><div class="k-s">ritmo esperado hoje: '+espN+'%</div></div>'
+      + '<div class="k warn"><div class="k-l">Fora do alvo</div><div class="k-v" style="color:'+(T.fora?'var(--wgold-br)':'var(--wt1)')+'">'+T.pFora+'<small>%</small></div><div class="k-s">'+T.dentro+' no alvo · '+T.fora+' fora</div></div>'
+      + '<div class="k"><div class="k-l">Status</div><div class="k-v" style="font-size:28px;color:'+st.c+'">'+st.t+'</div><div class="k-s">'+dias+' dias até 31/12/'+ANO+'</div></div>'
+    + '</div>'
+    + '<div class="prog"><i style="width:'+T.pct+'%"></i>'+(espN>0?'<u style="left:'+espN+'%"></u>':'')+'</div></div>';
+
+  h += '<div class="main">';
+
+  // ── Coluna esquerda: Assessoria
+  var sA = soma([].concat.apply([], M.assessoria.map(function(x){ return x.grupos; })));
+  h += '<div class="col"><div class="panel" style="flex:1">' + cabPainel('<em>Assessoria</em> · 4 hunters · praças', sA);
+  h += '<div class="hgrid">';
+  M.assessoria.forEach(function(hh, hi){
+    var HH = M.H[hh.key];
+    h += '<div class="hb"><div class="hh"><span class="hn">'+esc(hh.hunter)+'</span><span class="hp" style="color:'+(HH.total?'var(--ok)':'var(--wt3)')+'">'+HH.total+' <span style="font-size:14px;color:var(--wt3);font-weight:500">de '+soma(hh.grupos).cap+' vagas</span></span>'
+      + '<span class="hv" style="color:'+(HH.fora?'var(--wgold-br)':'var(--wt3)')+'">'+HH.dentro+' no alvo · '+HH.fora+' fora'+(HH.total?' ('+pc(HH.fora,HH.total)+'%)':'')+'</span></div><div class="cards">';
+    hh.grupos.forEach(function(g, gi){ h += cartao(g, 'a'+hi+'_'+gi); });
+    h += '</div></div>';
+  });
+  h += '</div></div>';
+  h += '<div class="panel"><div class="ph" style="margin-bottom:10px"><span class="pt"><em>Líderes</em> comerciais · entrada prevista</span><span class="pc2">'+M.lideres.n+' / 6</span></div><div class="lid">';
+  M.lideres.slots.forEach(function(s){ h += '<div class="lc"><i class="bx'+(s.on?' on':'')+'"></i><div>'+s.label+'</div></div>'; });
+  h += '</div></div></div>';
+
+  // ── Coluna direita
+  h += '<div class="col">';
+  var sP = soma(M.pf.grupos);
+  h += '<div class="panel">' + cabPainel('<em>Planejamento Financeiro</em> · '+esc(M.pf.hunter)+' · turmas', sP);
+  M.pf.grupos.forEach(function(g, i){
+    var ok = Math.min(g.filled, g.cap);
+    h += '<div class="turma"><span class="tl">'+g.label+'</span><div class="tb">'+caixas(g,'p'+i)+'</div><div class="tn">'+ok+'/'+g.cap+(g.extra?' <span style="color:var(--wgold-br)">+'+g.extra+'</span>':'')+' <span>· '+g.piso+' c/ piso · '+(g.cap-g.piso)+' s/ piso</span></div></div>';
+  });
+  h += '</div>';
+
+  h += '<div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;flex:1;min-height:0">';
+  var sF = soma(M.future.grupos.concat([M.future.pool]));
+  h += '<div class="panel sm">' + cabPainel('<em>Blue3 Future</em>', sF) + '<div class="cards" style="gap:9px 16px">';
+  M.future.grupos.forEach(function(g, i){ h += cartao(g, 'f'+i); });
+  h += cartao(M.future.pool, 'fp') + '</div></div>';
+
+  var sE = soma(M.esp.grupos);
+  h += '<div class="panel sm">' + cabPainel('<em>Especialistas</em> e Vem ser Blue', sE) + '<div class="cards" style="gap:9px 16px">';
+  M.esp.grupos.forEach(function(g, i){ h += cartao(g, 'e'+i); });
+  h += '</div>';
+  h += '</div></div>';   // fecha Especialistas e o grid
+  h += '</div>';         // fecha .col direita
+  h += '</div>';         // fecha .main
+  return { html:h, L:L, T:T, esp:esp, M:M, nFora:nFora, fora:fora, totalEx:totalEx };
+}
+
+function tabela(R){
+  var h = '<div class="panel" style="flex:0 0 auto"><div class="ph" style="margin-bottom:4px"><span class="pt"><em>Hunters</em> · contratações '+ANO+' · total, no alvo e fora do alvo</span>'
+    + (R.nFora>0 ? '<span class="warn" style="margin-left:auto">⚠ '+R.M.semHunter+' sem hunter do orçamento · '+R.M.semBox+' fora das praças/vagas do orçamento</span>' : '')
+    + '</div><table><thead><tr><th>Hunter</th><th>Frente</th><th class="r">Vagas</th><th class="r">Contratados</th><th class="r">No alvo</th><th class="r">Fora do alvo</th><th class="r">Faltam</th><th class="r">% meta</th><th>Progresso</th><th>Status</th><th class="r">2026 (ref.)</th></tr></thead><tbody>';
+  function celulas(l, st, tot){
+    var pill = function(p, cor){ return ' <span style="font-family:\'DM Sans\',sans-serif;font-weight:500;font-size:15px;color:'+cor+'">'+p+'%</span>'; };
+    return '<td class="r num">'+l.cap+'</td><td class="r num" style="color:'+(l.total?'var(--ok)':'var(--wt3)')+'">'+l.total+'</td>'
+      + '<td class="r num">'+l.dentro+(l.total?pill(l.pDentro,'var(--wt3)'):'')+'</td>'
+      + '<td class="r num" style="color:'+(l.fora?'var(--wgold-br)':'var(--wt1)')+'">'+l.fora+(l.total?pill(l.pFora, l.fora?'var(--wgold-br)':'var(--wt3)'):'')+'</td>'
+      + '<td class="r num">'+l.falta+'</td><td class="r num">'+l.pct+'%</td>'
+      + '<td><div class="bar"><i style="width:'+Math.min(100,l.pct)+'%;background:'+corBarra(l.pct,R.esp)+'"></i></div></td><td class="st" style="color:'+st.c+'">'+st.t+'</td>';
+  }
+  R.L.forEach(function(l){
+    var st = statusDe(l.pct, R.esp);
+    var nomes = '';
+    h += '<tr><td><b>'+esc(l.hunter)+'</b></td><td class="mut">'+esc(l.frente)+nomes+'</td>'+celulas(l,st)+'<td class="r mut">'+esc(l.ref)+'</td></tr>';
+  });
+  var T = R.T, stT = statusDe(T.pct, R.esp);
+  h += '<tr class="tot"><td>Total</td><td></td>'+celulas(T,stT)+'<td></td></tr>';
+  h += '<tr class="sub"><td><b>Líderes comerciais</b></td><td class="mut">fora das '+T.cap+' vagas</td><td class="r num">6</td><td class="r num">'+R.M.lideres.n+'</td><td></td><td></td><td class="r num">'+(6-R.M.lideres.n)+'</td><td class="r num">'+Math.round(R.M.lideres.n/6*100)+'%</td><td></td><td></td><td></td></tr>';
+  h += '</tbody></table></div>';
+  return h;
+}
+
+var ULTIMO = null, ONLINE = true, ULT_HORA = null;
+function pintar(){
+  var M = ULTIMO;
+  var R = render(M);
+  var rodape = '<div class="foot"><span class="live"><span class="led'+(ONLINE?'':' off')+'"></span>'+(DEMO?'demonstração':(ONLINE?'dados ao vivo do Nexus':'sem conexão — mostrando o último dado'))+(ULT_HORA?' · atualizado às '+ULT_HORA:'')+'</span>'
+    + '<span class="lg"><i class="bx on"></i>contratado</span><span class="lg"><i class="bx"></i>pendente</span><span class="lg"><i class="bx ex"></i>acima do orçamento</span>'
+    + '<span style="margin-left:auto">Caixinhas = praça/vaga preenchida por qualquer hunter · Tabela = contratações do próprio hunter · M&amp;A, desligados e desistentes ficam de fora</span></div>';
+  document.getElementById('stage').innerHTML = R.html + tabela(R) + rodape;
+}
+
+function escala(){
+  var s = Math.min(innerWidth/1920, innerHeight/1080);
+  document.getElementById('stage').style.transform = 'translate(-50%,-50%) scale('+s+')';
+}
+addEventListener('resize', escala); escala();
+
+function carregar(){
+  if (DEMO) { var M = montar([]); demoFill(M); ULTIMO = M; ULT_HORA = new Date().toLocaleTimeString('pt-BR'); pintar(); return; }
+  var q = 'crm_candidatos?select=id,praca,etapa,vaga,hunter,data_contratacao'
+    + '&etapa=in.('+encodeURIComponent('Contratação')+','+encodeURIComponent('Trabalhando')+')'
+    + '&data_contratacao=gte.'+INI+'&data_contratacao=lte.'+FIM+'&limit=5000';
+  supaGet(q).then(function(rows){
+    ONLINE = true; ULT_HORA = new Date().toLocaleTimeString('pt-BR');
+    ULTIMO = montar(rows || []); pintar();
+  }).catch(function(){
+    ONLINE = false;
+    if (!ULTIMO) ULTIMO = montar([]);
+    pintar();
+  });
+}
 carregar();
+setInterval(carregar, REFRESH_MS);
 </script>
 </body>
 </html>
