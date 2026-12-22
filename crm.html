@@ -362,6 +362,20 @@ body{font-family:'DM Sans',sans-serif;background:var(--canvas);color:var(--t1);f
           <div class="f-row" id="row-cidade-finsave" style="display:none;"><label>Cidade (FinSave)</label>
             <input id="m-cidade-finsave" type="text" placeholder="ex: Lisboa, Miami, Dubai...">
           </div>
+          <div class="f-row" id="row-modalidade-finsave" style="display:none;"><label>Modalidade de atuação (FinSave)</label>
+            <select id="m-modalidade-finsave">
+              <option value="">— Selecione —</option>
+              <option value="Part-time">Part-time</option>
+              <option value="Full-time">Full-time</option>
+            </select>
+          </div>
+          <div class="f-row" id="row-piso-elegivel-finsave" style="display:none;"><label>Elegibilidade ao piso mínimo (FinSave)</label>
+            <select id="m-piso-elegivel-finsave">
+              <option value="">— Selecione —</option>
+              <option value="Elegível">Elegível</option>
+              <option value="Não elegível">Não elegível</option>
+            </select>
+          </div>
           <div class="f-row"><label>Líder</label>
             <select id="m-lider" onchange="ccFiltrarPorLider()">
               <option value="">— Selecione —</option>
@@ -517,6 +531,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--canvas);color:var(--t1);f
               <div class="f-row"><label>Agendada para</label><input id="jr-r2-ag" type="date" onchange="jrChange()"></div>
               <div class="f-row"><label>Realizada em</label><input id="jr-r2-re" type="date" onchange="jrChange()"></div>
               <div class="f-row"><label>Resultado (líder)</label><select id="jr-r2-res" onchange="jrChange()"><option value="">Pendente</option><option value="aprovado">Aprovado pelo líder</option><option value="reprovado">Reprovado pelo líder</option></select></div>
+              <div class="f-row" id="jr-r2-lid-row" style="display:none;"><label>Líder que conduziu a R2 (FinSave)</label><select id="jr-r2-lid" onchange="jrChange()"><option value="">— Selecione —</option></select></div>
               <div class="f-row" id="jr-r2-motrow" style="display:none;"><label>Motivo da reprovação</label><input id="jr-r2-mot" type="text" placeholder="Obrigatório" oninput="jrChange(true)"></div>
             </div>
           </div>
@@ -539,6 +554,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--canvas);color:var(--t1);f
             <div class="fgrid">
               <div class="f-row"><label>Proposta enviada em</label><input id="jr-r4-env" type="date" onchange="jrChange()"></div>
               <div class="f-row"><label>Resposta do candidato</label><select id="jr-r4-res" onchange="jrChange()"><option value="">Em aberto</option><option value="aceita">Proposta aceita</option><option value="recusada">Proposta recusada</option></select></div>
+              <div class="f-row" id="jr-r4-lid-row" style="display:none;"><label>Líder que conduziu a R3 (FinSave)</label><select id="jr-r4-lid" onchange="jrChange()"><option value="">— Selecione —</option></select></div>
               <div class="f-row" id="jr-r4-motrow" style="display:none;"><label>Motivo da recusa</label><input id="jr-r4-mot" type="text" placeholder="Obrigatório" oninput="jrChange(true)"></div>
             </div>
           </div>
@@ -1314,6 +1330,8 @@ function abrirEdicao(id) {
   toggleMotivoDeclinio(r.etapa||'Prospecção');
   toggleCidadeFinSave(r.praca||'');
   var cidadeFSEl = document.getElementById('m-cidade-finsave'); if (cidadeFSEl) cidadeFSEl.value = r.cidade_finsave||'';
+  var modFSEl = document.getElementById('m-modalidade-finsave'); if (modFSEl) modFSEl.value = r.modalidade_finsave||'';
+  fsSetElegivel(r.piso_minimo_elegivel_finsave||'');
   toggleMotivoDeclinioFinSave(r.etapa||'Prospecção');
   var motivoFSEl = document.getElementById('m-motivo-declinio-finsave'); if (motivoFSEl) motivoFSEl.value = r.motivo_declinio_finsave||'';
   var origemEl = document.getElementById('m-origem-lead'); if (origemEl) origemEl.value = r.origem_lead||'';
@@ -1452,6 +1470,10 @@ function toggleCidadeFinSave(praca) {
   var show = (praca === 'FinSave');
   row.style.display = show ? '' : 'none';
   if (!show && inp) inp.value = '';
+  var rm = document.getElementById('row-modalidade-finsave'), re = document.getElementById('row-piso-elegivel-finsave');
+  if (rm) rm.style.display = show ? '' : 'none';
+  if (re) re.style.display = show ? '' : 'none';
+  if (!show) { var mo = document.getElementById('m-modalidade-finsave'); if (mo) mo.value = ''; fsSetElegivel(''); }
 }
 
 // Mostrar/ocultar campo de Motivo do Declínio (FinSave) — só faz sentido pra praça = FinSave
@@ -1571,6 +1593,8 @@ function limparModal() {
   var dd = document.getElementById('m-data-declinio'); if (dd) dd.value = '';
   var dsl = document.getElementById('m-data-desligamento'); if (dsl) dsl.value = '';
   var cidadeFSNova = document.getElementById('m-cidade-finsave'); if (cidadeFSNova) cidadeFSNova.value = '';
+  var modFSNova = document.getElementById('m-modalidade-finsave'); if (modFSNova) modFSNova.value = '';
+  fsSetElegivel('');
   var motivoFSNovo = document.getElementById('m-motivo-declinio-finsave'); if (motivoFSNovo) motivoFSNovo.value = '';
   toggleCidadeFinSave('');
   toggleMotivoDeclinioFinSave('');
@@ -1724,12 +1748,59 @@ function jornadaEstado(d, hoje) {
            diasNaBola: desde ? jrDias(desde, hoje) : null, etapa:etapa, tempos:T, motivo:motivo, iniciada:iniciada };
 }
 
+/* ═══ FINSAVE — modalidade, elegibilidade ao piso e líderes das etapas ═══ */
+var FS_OBRIGATORIO = false;      // true = exige modalidade/elegibilidade (Contratação e Trabalhando) e o líder em R2/R3. Ligue depois de preencher os cards antigos
+var LIDER_FINSAVE_CAMPO = null;  // nome da coluna da tabela "lideres" que marca o líder como FinSave (ex.: 'canal'). null = detecta sozinho
+var _LIDERES_FS_RAW = null;      // tabela lideres lida direto do banco (todas as colunas)
+function ehLiderFinSave(l) {
+  if (!l || (l.status || 'Ativo') === 'Inativo') return false;
+  var campos = LIDER_FINSAVE_CAMPO ? [LIDER_FINSAVE_CAMPO] : ['canal','frente','area','area_atuacao','praca','pracas','tipo','segmento','equipe','vertical','finsave','is_finsave','eh_finsave'];
+  return campos.some(function(c) {
+    var v = l[c]; if (v === undefined || v === null) return false;
+    if (v === true) return /finsave/i.test(c);
+    return /finsave/i.test(Array.isArray(v) ? v.join(' ') : String(v));
+  });
+}
+function fsCarregarLideres() {
+  supa('lideres?select=*&order=nome.asc').then(function(r){ if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(function(rows){
+      _LIDERES_FS_RAW = rows || [];
+      var n = _LIDERES_FS_RAW.filter(ehLiderFinSave).length;
+      console.log('[CRM] líderes FinSave:', n, 'de', _LIDERES_FS_RAW.length, '— colunas:', _LIDERES_FS_RAW[0] ? Object.keys(_LIDERES_FS_RAW[0]).join(', ') : '(vazio)');
+      if (!n) console.warn('[CRM] nenhum líder marcado como FinSave na tabela "lideres" — cadastre-os (ou ajuste LIDER_FINSAVE_CAMPO)');
+      fsPopularLideres(null, true);
+    }).catch(function(e){ console.error('[CRM] lideres FinSave ERRO:', e); });
+}
+function fsNomesLideres() {
+  var base = _LIDERES_FS_RAW || _LIDERES_CAD || [];
+  var seen = {}, out = [];
+  base.filter(ehLiderFinSave).forEach(function(l){ var n = String(l.nome||'').trim(); if (n && !seen[n]) { seen[n] = 1; out.push(n); } });
+  return out.sort(function(a,b){ return a.localeCompare(b); });
+}
+// (re)monta os dois seletores de líder; mantém o valor já gravado mesmo que o líder tenha saído da lista FinSave
+function fsPopularLideres(r, manter) {
+  var nomes = fsNomesLideres();
+  [['jr-r2-lid','r2_lider_finsave'],['jr-r4-lid','r4_lider_finsave']].forEach(function(p) {
+    var el = document.getElementById(p[0]); if (!el) return;
+    var atual = manter ? el.value : ((r && r[p[1]]) || '');
+    var lista = nomes.slice(); var fora = atual && lista.indexOf(atual) < 0;
+    el.innerHTML = '<option value="">' + (nomes.length || atual ? '— Selecione —' : 'Nenhum líder FinSave cadastrado') + '</option>'
+      + lista.map(function(n){ return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join('')
+      + (fora ? '<option value="' + esc(atual) + '">' + esc(atual) + ' (fora da lista FinSave)</option>' : '');
+    el.value = atual;
+  });
+}
+function fsSetElegivel(v) {
+  var h = document.getElementById('m-piso-elegivel-finsave'); if (h) h.value = v || '';
+}
+
 /* ═══ JORNADA R1→R4 — tela do card (Future) ═══ */
 var JR_IDS = {
   r1_agendada:'jr-r1-ag', r1_realizada:'jr-r1-re', r1_resultado:'jr-r1-res', r1_motivo:'jr-r1-mot',
   r2_agendada:'jr-r2-ag', r2_realizada:'jr-r2-re', r2_resultado:'jr-r2-res', r2_motivo:'jr-r2-mot',
   r3_solicitado:'jr-r3-sol', r3_prazo:'jr-r3-prazo', r3_entregue:'jr-r3-ent', r3_resultado:'jr-r3-res', r3_motivo:'jr-r3-mot',
-  r4_proposta_enviada:'jr-r4-env', r4_resultado:'jr-r4-res', r4_motivo:'jr-r4-mot'
+  r4_proposta_enviada:'jr-r4-env', r4_resultado:'jr-r4-res', r4_motivo:'jr-r4-mot',
+  r2_lider_finsave:'jr-r2-lid', r4_lider_finsave:'jr-r4-lid'   // FinSave: líder que conduziu a R2 e a R3 (a R3 usa as colunas r4_)
 };
 var _jrAuto = null;   // última etapa que a própria jornada colocou neste cadastro aberto
 function jrLer() {    // lê o formulário → objeto com os nomes de coluna (vazio = null)
@@ -1740,7 +1811,7 @@ function jrLer() {    // lê o formulário → objeto com os nomes de coluna (va
   d.praca = g('m-praca') || null;   // só para o cálculo do canal (não vai para o banco)
   return d;
 }
-function jrPayload() { var d = jrLer(); delete d.data_entrada; delete d.data_contratacao; delete d.praca; return d; }
+function jrPayload() { var d = jrLer(); if (d.praca !== 'FinSave') { d.r2_lider_finsave = null; d.r4_lider_finsave = null; } delete d.data_entrada; delete d.data_contratacao; delete d.praca; return d; }
 function jrAtiva() { return g('m-vaga') === 'Future' || g('m-praca') === 'FinSave'; }   // a jornada vale para Future e para candidatos da FinSave
 function jrAplicarCanal() {
   var sec = document.getElementById('sec-jornada'); if (sec) sec.style.display = jrAtiva() ? '' : 'none';
@@ -1748,7 +1819,8 @@ function jrAplicarCanal() {
 }
 function jrPreencher(r) {
   _jrAuto = null;
-  var TXT = { r1_resultado:1, r2_resultado:1, r3_resultado:1, r4_resultado:1, r1_motivo:1, r2_motivo:1, r3_motivo:1, r4_motivo:1 };
+  fsPopularLideres(r);
+  var TXT = { r2_lider_finsave:1, r4_lider_finsave:1, r1_resultado:1, r2_resultado:1, r3_resultado:1, r4_resultado:1, r1_motivo:1, r2_motivo:1, r3_motivo:1, r4_motivo:1 };
   Object.keys(JR_IDS).forEach(function(k) { var el = document.getElementById(JR_IDS[k]); if (!el) return; var v = (r && r[k]) ? r[k] : ''; el.value = TXT[k] ? v : String(v).slice(0,10); });
   jrAplicarCanal();
 }
@@ -1768,6 +1840,7 @@ function jrRender() {
   var box3 = document.getElementById('jr-m-R3'); if (box3) box3.style.display = fs ? 'none' : '';
   var lbl = document.getElementById('jr-sec-lbl'); if (lbl) lbl.textContent = fs ? 'Jornada do candidato — R1 a R3 (FinSave)' : 'Jornada do candidato — R1 a R4 (Future)';
   var b4 = document.getElementById('jr-badge-R4'); if (b4) b4.textContent = fs ? 'R3' : 'R4';
+  ['jr-r2-lid-row','jr-r4-lid-row'].forEach(function(i){ var e = document.getElementById(i); if (e) e.style.display = fs ? '' : 'none'; });
   Object.keys(dom).forEach(function(m) {
     var st = E.status[dom[m]], box = document.getElementById('jr-m-' + m), chip = document.getElementById('jr-chip-' + m), lock = document.getElementById('jr-lock-' + m);
     var rot = JR_ROT[st] || [st, ''];
@@ -1852,6 +1925,10 @@ function faltasJornada(d) {
     if (d[k] && d[k] > hoje) add(JR_IDS[k], 'Data "' + (k === 'r4_proposta_enviada' && fs ? 'R3 enviada' : k.toUpperCase().slice(0,2) + ' realizada/entregue') + '" não pode ser no futuro');
   });
   if (d.r2_realizada && d.r1_realizada && d.r2_realizada < d.r1_realizada) add('jr-r2-re', 'R2 realizada antes da R1');
+  if (fs && FS_OBRIGATORIO) {
+    if ((d.r2_realizada || d.r2_resultado) && !d.r2_lider_finsave) add('jr-r2-lid', 'R2: informe o líder que conduziu a etapa');
+    if ((d.r4_proposta_enviada || d.r4_resultado) && !d.r4_lider_finsave) add('jr-r4-lid', 'R3: informe o líder que conduziu a etapa');
+  }
   if (fs) {
     if (d.r4_proposta_enviada && d.r2_realizada && d.r4_proposta_enviada < d.r2_realizada) add('jr-r4-env', 'Proposta enviada antes da R2');
   } else {
@@ -2477,6 +2554,8 @@ function salvarCandidato() {
     motivo_declinio: (vaga === 'Future' && g('m-etapa') === 'Declinou') ? (g('m-motivo-declinio')||null) : null,
     cidade_finsave: (g('m-praca') === 'FinSave') ? (g('m-cidade-finsave')||null) : null,
     motivo_declinio_finsave: (g('m-praca') === 'FinSave' && g('m-etapa') === 'Declinou') ? (g('m-motivo-declinio-finsave')||null) : null,
+    modalidade_finsave: (g('m-praca') === 'FinSave') ? (g('m-modalidade-finsave')||null) : null,
+    piso_minimo_elegivel_finsave: (g('m-praca') === 'FinSave') ? (g('m-piso-elegivel-finsave')||null) : null,
     // Proposta base
     auc_mm: (gn('m-t1tri-m') + gn('m-t1m') + gn('m-t2m') + gn('m-t3m') + gn('m-t4m')) || 0, piso: parseBRL(g('m-piso')), periodo: gi('m-periodo'), upfront: parseBRL(g('m-upfront')),
     // Gatilhos
@@ -2527,6 +2606,10 @@ function salvarCandidato() {
   var _candAnt = _idAtual ? _todos.find(function(x){ return x.id === _idAtual; }) : null;
   _falt = mesclarFaltas(_falt, faltasTelCpf(payload, payload.etapa, _candAnt ? _candAnt.etapa : ''));
   _falt = mesclarFaltas(_falt, faltasZeev(payload, payload.etapa, _candAnt ? _candAnt.etapa : ''));
+  if (FS_OBRIGATORIO && g('m-praca') === 'FinSave' && ['Contratação','Trabalhando'].indexOf(payload.etapa) >= 0) {
+    if (!payload.modalidade_finsave) _falt.push({id:'m-modalidade-finsave', t:'Modalidade de atuação (Part-time ou Full-time)'});
+    if (!payload.piso_minimo_elegivel_finsave) _falt.push({id:'m-piso-elegivel-finsave', t:'Elegibilidade ao piso mínimo'});
+  }
   if (_jrOn) {
     var _dj = Object.assign({ vaga: vaga }, jrLer());
     _falt = _falt.concat(faltasJornada(jrLer()), faltasEtapaJornada(_dj, payload.etapa, _candAnt ? _candAnt.etapa : 'Prospecção'));
@@ -3604,6 +3687,7 @@ function popularSelectsPraca(pracas) {
 
 // ── Init ──────────────────────────────────────────────────────────
 // Carregar hunters antes do board
+fsCarregarLideres();
 if (typeof NexusConfig !== 'undefined') {
   NexusConfig.getHunters(function(err, hunters) {
     if (err) { console.error('[CRM] getHunters ERRO:', err); return; }
