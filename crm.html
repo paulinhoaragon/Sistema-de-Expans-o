@@ -1473,6 +1473,7 @@ function toggleCidadeFinSave(praca) {
   var rm = document.getElementById('row-modalidade-finsave'), re = document.getElementById('row-piso-elegivel-finsave');
   if (rm) rm.style.display = show ? '' : 'none';
   if (re) re.style.display = show ? '' : 'none';
+  fsAplicarFiltroLider();
   if (!show) { var mo = document.getElementById('m-modalidade-finsave'); if (mo) mo.value = ''; fsSetElegivel(''); }
 }
 
@@ -1769,6 +1770,7 @@ function fsCarregarLideres() {
       console.log('[CRM] líderes FinSave:', n, 'de', _LIDERES_FS_RAW.length, '— colunas:', _LIDERES_FS_RAW[0] ? Object.keys(_LIDERES_FS_RAW[0]).join(', ') : '(vazio)');
       if (!n) console.warn('[CRM] nenhum líder marcado como FinSave na tabela "lideres" — cadastre-os (ou ajuste LIDER_FINSAVE_CAMPO)');
       fsPopularLideres(null, true);
+      fsAplicarFiltroLider();
     }).catch(function(e){ console.error('[CRM] lideres FinSave ERRO:', e); });
 }
 function fsNomesLideres() {
@@ -1789,6 +1791,22 @@ function fsPopularLideres(r, manter) {
       + (fora ? '<option value="' + esc(atual) + '">' + esc(atual) + ' (fora da lista FinSave)</option>' : '');
     el.value = atual;
   });
+}
+// Líder principal do card: na praça FinSave lista só os líderes FinSave; nas demais praças, todos os ativos
+function fsAplicarFiltroLider() {
+  var sel = document.getElementById('m-lider'); if (!sel) return;
+  var fin = g('m-praca') === 'FinSave';
+  var atual = sel.value;
+  var base = _LIDERES_FS_RAW || _LIDERES_CAD || [];
+  if (!base.length) return;   // cadastro ainda não carregou: mantém como está
+  var nomes = fin ? fsNomesLideres()
+                  : base.filter(function(l){ return (l.status||'Ativo') === 'Ativo'; }).map(function(l){ return l.nome; });
+  var vistos = {}; nomes = nomes.filter(function(n){ if (!n || vistos[n]) return false; vistos[n] = 1; return true; });
+  var fora = atual && atual !== '__novo__' && nomes.indexOf(atual) < 0;
+  sel.innerHTML = '<option value="">— Selecione —</option>'
+    + nomes.map(function(n){ return '<option value="' + esc(n) + '">' + esc(n) + '</option>'; }).join('')
+    + (fora ? '<option value="' + esc(atual) + '">' + esc(atual) + (fin ? ' (fora da lista FinSave)' : ' (inativo)') + '</option>' : '');
+  sel.value = atual;
 }
 function fsSetElegivel(v) {
   var h = document.getElementById('m-piso-elegivel-finsave'); if (h) h.value = v || '';
@@ -3636,6 +3654,7 @@ function popularSelectsLider(lideres) {
     selModal.innerHTML = '<option value="">— Selecione —</option>'
       + lista.map(function(n){ var v=n.replace(' (inativo)',''); return '<option value="'+esc(v)+'"'+(v===valAtual?' selected':'')+'>'+esc(n)+'</option>'; }).join('');
   }
+  if (typeof fsAplicarFiltroLider === 'function') fsAplicarFiltroLider();
 }
 
 // Garante que a praça atual do candidato exista como opção (mesmo inativa),
