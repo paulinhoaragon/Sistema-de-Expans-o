@@ -1750,7 +1750,7 @@ function jornadaEstado(d, hoje) {
 
 /* ═══ FINSAVE — modalidade, elegibilidade ao piso e líderes das etapas ═══ */
 var FS_OBRIGATORIO = false;      // true = exige modalidade/elegibilidade (Contratação e Trabalhando) e o líder em R2/R3. Ligue depois de preencher os cards antigos
-var LIDER_FINSAVE_CAMPO = null;  // nome da coluna da tabela "lideres" que marca o líder como FinSave (ex.: 'canal'). null = detecta sozinho
+var LIDER_FINSAVE_CAMPO = 'pracas';  // coluna da tabela "lideres" (lista de praças) que contém "FinSave" para os líderes FinSave
 var _LIDERES_FS_RAW = null;      // tabela lideres lida direto do banco (todas as colunas)
 function ehLiderFinSave(l) {
   if (!l || (l.status || 'Ativo') === 'Inativo') return false;
