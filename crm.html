@@ -338,7 +338,7 @@ body{font-family:'DM Sans',sans-serif;background:var(--canvas);color:var(--t1);f
           <div class="f-row"><label>Nome completo *</label><input id="m-nome" placeholder="Nome do candidato"></div>
           <div class="f-row"><label>Telefone</label>
             <div style="display:flex;gap:6px;align-items:stretch;">
-              <input id="m-tel" placeholder="(11) 99999-9999" oninput="maskTel(this)" maxlength="15" style="flex:1;min-width:0;">
+              <input id="m-tel" placeholder="+55 16 99999-9999" oninput="maskTel(this)" maxlength="18" inputmode="tel" style="flex:1;min-width:0;">
               <button type="button" id="btn-whats" onclick="abrirWhats()" title="Abrir conversa no WhatsApp"
                 style="flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:38px;border:1px solid #25D366;background:#25D366;border-radius:6px;cursor:pointer;padding:0;"
                 aria-label="WhatsApp">
@@ -978,12 +978,12 @@ var _csvRows = [], _csvHeaders = [];
 // Compara apenas dígitos, pra não deixar passar duplicidade por formatação diferente
 // (ex: "(11) 99999-9999" vs "11999999999", como pode acontecer em cadastros importados).
 function telefoneJaCadastrado(telNovo, idAtual) {
-  var digitsNovo = (telNovo || '').replace(/\D/g, '');
+  var digitsNovo = telChave(telNovo);
   if (!digitsNovo) return null; // sem telefone informado — nada a validar
   for (var i = 0; i < _todos.length; i++) {
     var c = _todos[i];
     if (idAtual && c.id === idAtual) continue; // ignora o próprio registro em edição
-    var digitsExistente = (c.telefone || '').replace(/\D/g, '');
+    var digitsExistente = telChave(c.telefone);
     if (digitsExistente && digitsExistente === digitsNovo) return c;
   }
   return null;
@@ -2547,6 +2547,12 @@ function salvarCandidato() {
   var vaga = g('m-vaga');
   if (!vaga) { alert('Selecione a vaga do candidato.'); return; }
   var _idAtual = g('m-id');
+  var _telNovo = g('m-tel').trim(), _candTel = _idAtual ? _todos.find(function(x){ return x.id === _idAtual; }) : null;
+  if (_telNovo && _telNovo !== String((_candTel && _candTel.telefone) || '').trim() && !telFormatoOk(_telNovo)) {
+    alert('Telefone incompleto ou fora do padrão.\n\nUse o modelo: +55 16 99395-0131\n(DDI · DDD · 9 + número). Para número de outro país, comece com + e o DDI.');
+    var _te = document.getElementById('m-tel'); if (_te) { switchTab('aba1', document.querySelector('.tab-btn')); _te.focus(); }
+    return;
+  }
   var _dup = telefoneJaCadastrado(g('m-tel'), _idAtual);
   if (_dup) {
     alert('Este telefone já está cadastrado para "' + (_dup.nome || 'outro candidato') + '". Não é possível duplicar o cadastro pelo mesmo telefone.');
@@ -2558,7 +2564,7 @@ function salvarCandidato() {
     return;
   }
   var payload = {
-    nome: nome, telefone: g('m-tel'), email: g('m-email'), cpf: g('m-cpf')||null, instituicao: g('m-inst'), praca: g('m-praca'),
+    nome: nome, telefone: _telNovo, email: g('m-email'), cpf: g('m-cpf')||null, instituicao: g('m-inst'), praca: g('m-praca'),
     hunter: g('m-hunter'), lider: g('m-lider'), nivel: g('m-nivel'), vaga: vaga, estrategico: g('m-estrategico')||'Não', etapa: g('m-etapa'),
     origem_lead: (vaga === 'Future') ? (g('m-origem-lead')||null) : null,
     curva: g('m-curva')||null,
@@ -2973,13 +2979,35 @@ function calcFinanceiro() {
 }
 
 // ── Máscara Telefone ─────────────────────────────────────────────
+/* Telefone no padrão +55 DDD 9NNNN-NNNN (DDI · DDD · número). É assim que aparece na tela e como é gravado no banco.
+   Digitando só DDD + número, o "+55" entra sozinho. Colando "(16) 99395-0131", "16993950131" ou "5516993950131", também vira "+55 16 99395-0131".
+   Número de outro país: comece com "+" e o DDI (ex.: +351 912345678) — fica como digitado, só os dígitos. */
 function maskTel(el) {
-  var d = el.value.replace(/\D/g, '').slice(0, 11);
-  if (d.length === 0) { el.value = ''; return; }
-  if (d.length <= 2)        el.value = '(' + d;
-  else if (d.length <= 6)   el.value = '(' + d.slice(0,2) + ') ' + d.slice(2);
-  else if (d.length <= 10)  el.value = '(' + d.slice(0,2) + ') ' + d.slice(2,6) + '-' + d.slice(6);
-  else                      el.value = '(' + d.slice(0,2) + ') ' + d.slice(2,7) + '-' + d.slice(7);
+  var raw = String(el.value || '').trim(), d = raw.replace(/\D/g, ''), plus = raw.charAt(0) === '+';
+  if (!d) { el.value = (raw === '+') ? '+' : ''; return; }
+  // outro país: "+" e DDI diferente de 55
+  if (plus && (d.charAt(0) !== '5' || (d.length >= 2 && d.charAt(1) !== '5'))) { el.value = '+' + d.slice(0, 15); return; }
+  // "+5" / "+55" ainda sem número: mantém como está para não atrapalhar quem digita o DDI
+  if (plus && d.length <= 2) { el.value = '+' + d; return; }
+  var nac = plus ? d.slice(2) : ((d.length >= 12 && d.slice(0,2) === '55') ? d.slice(2) : d);   // só DDD + número
+  nac = nac.slice(0, 11);
+  var ddd = nac.slice(0, 2), resto = nac.slice(2), txt = '+55 ' + ddd;
+  if (resto) {
+    if (resto.length <= 4) txt += ' ' + resto;
+    else if (resto.charAt(0) === '9') txt += ' ' + resto.slice(0,5) + (resto.length > 5 ? '-' + resto.slice(5) : '');   // celular: 9NNNN-NNNN
+    else txt += ' ' + resto.slice(0,4) + '-' + resto.slice(4);                                                          // fixo: NNNN-NNNN
+  }
+  el.value = txt;
+}
+// Formato aceito para gravar: +55 16 99395-0131 (celular), +55 16 3939-5013 (fixo) ou +DDI número (exterior)
+function telFormatoOk(v) {
+  v = String(v || '').trim();
+  return /^\+55 \d{2} (9\d{4}|\d{4})-\d{4}$/.test(v) || /^\+(?!55)\d{8,15}$/.test(v);
+}
+// Chave para comparar telefones antigos "(16) 99395-0131" com os novos "+55 16 99395-0131" (tira o 55 do Brasil)
+function telChave(v) {
+  var d = String(v || '').replace(/\D/g, '');
+  return (d.length >= 12 && d.slice(0,2) === '55') ? d.slice(2) : d;
 }
 
 function maskCPF(el) {
@@ -3010,7 +3038,7 @@ function abrirWhats() {
   if (!el) return;
   var d = (el.value || '').replace(/\D/g, '');
   if (d.length < 10) { alert('Informe um telefone válido com DDD para abrir o WhatsApp.'); return; }
-  var num = (d.length > 11 && d.slice(0,2) === '55') ? d : '55' + d;
+  var num = ((el.value || '').trim().charAt(0) === '+' || (d.length > 11 && d.slice(0,2) === '55')) ? d : '55' + d;   // com "+" o DDI já vem no número
   var url = 'https://api.whatsapp.com/send?phone=' + num;
   // Abre no contexto do topo (não dentro do iframe), o que evita ERR_BLOCKED_BY_RESPONSE
   try {
